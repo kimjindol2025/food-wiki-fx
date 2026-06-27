@@ -1,55 +1,151 @@
-;; food-wiki-fx — Phase 1 MVP (interpreter mode)
-;; 한국 음식 20개 · 검색/상세/카테고리 API
+;; food-wiki-fx — Phase 2 (레시피 추가)
 ;; 실행: node /root/kim/freelang-v11-fx/bootstrap.js run server.fl
 
 (define PORT 40410)
 (define DB "data/food-wiki.db")
 
 ;; ── DB 초기화 ─────────────────────────────────────────────────
-(db_exec DB "CREATE TABLE IF NOT EXISTS foods (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, name_en TEXT, category TEXT NOT NULL, description TEXT, taste_profile TEXT, main_ingredients TEXT, serving_temp TEXT, created_at TEXT DEFAULT (datetime('now')))" [])
+(db_exec DB "CREATE TABLE IF NOT EXISTS foods (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, name_en TEXT, category TEXT NOT NULL, description TEXT, taste_profile TEXT, main_ingredients TEXT, serving_temp TEXT, cook_time TEXT, servings TEXT, difficulty TEXT, recipe TEXT, created_at TEXT DEFAULT (datetime('now')))" [])
 
 (if (= 0 (get (first (db_query DB "SELECT COUNT(*) AS c FROM foods" [])) "c"))
   (do
     ;; 국 (5)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김치찌개" "Kimchi Jjigae" "국" "발효 김치와 돼지고기, 두부를 넣은 매콤한 찌개" "{\"spicy\":4,\"salty\":3,\"umami\":5}" "[\"김치\",\"돼지고기\",\"두부\",\"대파\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["된장찌개" "Doenjang Jjigae" "국" "발효된장으로 끓인 구수한 찌개" "{\"spicy\":2,\"salty\":3,\"umami\":5}" "[\"된장\",\"두부\",\"감자\",\"호박\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["미역국" "Miyeok-guk" "국" "미역과 소고기로 끓인 담백한 국. 생일에 먹는 전통 음식" "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"미역\",\"소고기\",\"참기름\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["부대찌개" "Budae Jjigae" "국" "햄, 소시지, 라면을 넣은 얼큰한 퓨전 찌개" "{\"spicy\":4,\"salty\":4,\"umami\":5}" "[\"햄\",\"소시지\",\"라면\",\"김치\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["순두부찌개" "Sundubu Jjigae" "국" "부드러운 순두부와 해산물을 넣은 매콤한 찌개" "{\"spicy\":4,\"salty\":2,\"umami\":4}" "[\"순두부\",\"바지락\",\"달걀\",\"고추가루\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["김치찌개" "Kimchi Jjigae" "국" "발효 김치와 돼지고기, 두부를 넣은 매콤한 찌개"
+       "{\"spicy\":4,\"salty\":3,\"umami\":5}" "[\"김치\",\"돼지고기\",\"두부\",\"대파\"]" "hot"
+       "30분" "2인분" "하"
+       "[\"김치 200g을 먹기 좋은 크기로 썬다.\",\"돼지고기 150g을 한 입 크기로 썬다.\",\"냄비에 기름을 두르고 돼지고기와 김치를 중불에서 볶는다.\",\"물 2컵을 붓고 센 불로 끓인다.\",\"두부와 대파를 넣고 5분 더 끓인 뒤 소금으로 간을 맞춘다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["된장찌개" "Doenjang Jjigae" "국" "발효된장으로 끓인 구수한 찌개"
+       "{\"spicy\":2,\"salty\":3,\"umami\":5}" "[\"된장\",\"두부\",\"감자\",\"호박\"]" "hot"
+       "25분" "2인분" "하"
+       "[\"감자는 깍둑썰기, 호박은 반달썰기, 두부는 큼직하게 썬다.\",\"냄비에 물 2컵을 붓고 멸치 다시마 육수를 낸다.\",\"된장 2큰술을 육수에 풀어 넣는다.\",\"감자를 먼저 넣고 5분 끓인 뒤 호박과 두부를 넣는다.\",\"파와 청양고추를 넣고 한소끔 끓인다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["미역국" "Miyeok-guk" "국" "미역과 소고기로 끓인 담백한 국. 생일에 먹는 전통 음식"
+       "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"미역\",\"소고기\",\"참기름\"]" "hot"
+       "30분" "2인분" "하"
+       "[\"불린 미역 100g을 먹기 좋게 자른다.\",\"소고기 100g을 참기름에 볶는다.\",\"물 3컵을 부어 센 불로 끓인다.\",\"미역을 넣고 20분 약불에서 끓인다.\",\"국간장과 소금으로 간한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["부대찌개" "Budae Jjigae" "국" "햄, 소시지, 라면을 넣은 얼큰한 퓨전 찌개"
+       "{\"spicy\":4,\"salty\":4,\"umami\":5}" "[\"햄\",\"소시지\",\"라면\",\"김치\"]" "hot"
+       "20분" "2인분" "하"
+       "[\"김치, 햄, 소시지를 한 입 크기로 썬다.\",\"냄비에 재료를 층층이 담는다.\",\"물 2컵과 고추장 1큰술, 고춧가루 1큰술을 넣는다.\",\"센 불로 끓이다가 라면 사리를 넣는다.\",\"라면이 익으면 파와 치즈를 올려 완성한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["순두부찌개" "Sundubu Jjigae" "국" "부드러운 순두부와 해산물을 넣은 매콤한 찌개"
+       "{\"spicy\":4,\"salty\":2,\"umami\":4}" "[\"순두부\",\"바지락\",\"달걀\",\"고추가루\"]" "hot"
+       "20분" "2인분" "하"
+       "[\"바지락을 해감한 뒤 냄비에 넣는다.\",\"물 1컵, 고춧가루 1큰술, 국간장을 넣고 끓인다.\",\"바지락이 열리면 순두부를 숟가락으로 떠 넣는다.\",\"달걀을 깨 넣고 반숙 상태로 익힌다.\",\"참기름 한 방울, 파를 올려 완성한다.\"]"])
+
     ;; 밥 (4)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["비빔밥" "Bibimbap" "밥" "밥 위에 나물과 달걀, 고추장을 올려 비벼 먹는 음식" "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\"]" "room"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김밥" "Gimbap" "밥" "밥과 재료를 김으로 말아 만든 음식. 소풍의 상징" "{\"spicy\":0,\"salty\":2,\"umami\":2}" "[\"쌀밥\",\"김\",\"당근\",\"달걀\",\"시금치\"]" "room"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["볶음밥" "Bokkeum-bap" "밥" "밥을 채소, 달걀과 함께 볶은 간단한 한 끼" "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"달걀\",\"당근\",\"파\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["돌솥비빔밥" "Dolsot Bibimbap" "밥" "뜨거운 돌솥에 담아 누룽지가 생기는 비빔밥" "{\"spicy\":2,\"salty\":2,\"umami\":4}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\",\"돌솥\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["비빔밥" "Bibimbap" "밥" "밥 위에 나물과 달걀, 고추장을 올려 비벼 먹는 음식"
+       "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\"]" "room"
+       "40분" "1인분" "중"
+       "[\"시금치, 콩나물, 당근, 도라지를 각각 볶아 나물을 만든다.\",\"달걀프라이를 반숙으로 만든다.\",\"그릇에 밥을 담고 나물을 색깔별로 돌려 담는다.\",\"중앙에 달걀을 올리고 고추장을 곁들인다.\",\"참기름을 두른 뒤 기호에 맞게 비빈다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["김밥" "Gimbap" "밥" "밥과 재료를 김으로 말아 만든 음식. 소풍의 상징"
+       "{\"spicy\":0,\"salty\":2,\"umami\":2}" "[\"쌀밥\",\"김\",\"당근\",\"달걀\",\"시금치\"]" "room"
+       "40분" "2줄" "중"
+       "[\"밥에 소금과 참기름을 넣어 양념한다.\",\"당근·시금치·달걀·햄을 각각 준비한다.\",\"김 위에 밥을 고르게 펴 바른다.\",\"재료를 나란히 올리고 꼭꼭 눌러 말아준다.\",\"참기름을 바른 뒤 한 입 크기로 썬다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["볶음밥" "Bokkeum-bap" "밥" "밥을 채소, 달걀과 함께 볶은 간단한 한 끼"
+       "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"달걀\",\"당근\",\"파\"]" "hot"
+       "15분" "1인분" "하"
+       "[\"달걀을 풀어 스크램블로 만든 뒤 따로 빼둔다.\",\"팬에 기름을 두르고 당근, 파를 볶는다.\",\"밥을 넣고 센 불에서 빠르게 볶는다.\",\"달걀을 넣고 간장, 소금으로 간한다.\",\"참기름을 넣고 불을 끈다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["돌솥비빔밥" "Dolsot Bibimbap" "밥" "뜨거운 돌솥에 담아 누룽지가 생기는 비빔밥"
+       "{\"spicy\":2,\"salty\":2,\"umami\":4}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\",\"돌솥\"]" "hot"
+       "50분" "1인분" "상"
+       "[\"돌솥 바닥에 참기름을 고루 바른다.\",\"밥을 담고 각종 나물을 돌려 담는다.\",\"달걀 하나를 중앙에 올린다.\",\"센 불에 올려 솥 가장자리에서 치직 소리가 나면 약불로 줄인다.\",\"5분 후 불을 끄고 고추장과 함께 비벼 먹는다.\"]"])
+
     ;; 찬 (5)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김치" "Kimchi" "찬" "배추를 고추가루와 마늘로 발효시킨 한국 대표 발효식품" "{\"spicy\":4,\"salty\":3,\"sour\":3,\"umami\":3}" "[\"배추\",\"고추가루\",\"마늘\",\"생강\"]" "cold"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["잡채" "Japchae" "찬" "당면과 채소, 소고기를 볶아 간장 양념한 명절 음식" "{\"spicy\":0,\"sweet\":2,\"salty\":2,\"umami\":3}" "[\"당면\",\"시금치\",\"당근\",\"소고기\"]" "room"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["불고기" "Bulgogi" "찬" "얇게 썬 소고기를 간장과 배로 재워 구운 음식" "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":4}" "[\"소고기\",\"간장\",\"배\",\"마늘\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["삼겹살" "Samgyeopsal" "찬" "돼지 삼겹살을 불판에 구워 쌈채소에 싸 먹는 음식" "{\"spicy\":0,\"salty\":2,\"umami\":4}" "[\"돼지삼겹살\",\"쌈채소\",\"마늘\",\"쌈장\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["갈비찜" "Galbijjim" "찬" "소갈비를 간장과 배, 당근과 함께 오래 조린 명절 음식" "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":5}" "[\"소갈비\",\"간장\",\"배\",\"당근\",\"밤\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["김치" "Kimchi" "찬" "배추를 고추가루와 마늘로 발효시킨 한국 대표 발효식품"
+       "{\"spicy\":4,\"salty\":3,\"sour\":3,\"umami\":3}" "[\"배추\",\"고추가루\",\"마늘\",\"생강\"]" "cold"
+       "3일(숙성)" "1포기" "상"
+       "[\"배추를 반으로 잘라 소금물에 6시간 절인다.\",\"고추가루, 멸치액젓, 다진 마늘, 생강, 새우젓을 섞어 양념을 만든다.\",\"절인 배추를 씻어 물기를 뺀다.\",\"배추 잎 사이사이에 양념을 고루 바른다.\",\"밀폐용기에 담아 실온 1일 후 냉장 보관한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["잡채" "Japchae" "찬" "당면과 채소, 소고기를 볶아 간장 양념한 명절 음식"
+       "{\"spicy\":0,\"sweet\":2,\"salty\":2,\"umami\":3}" "[\"당면\",\"시금치\",\"당근\",\"소고기\"]" "room"
+       "40분" "3인분" "중"
+       "[\"당면을 15분 불린 뒤 끓는 물에 삶아 간장, 참기름으로 밑간한다.\",\"소고기는 간장, 설탕, 마늘로 양념해 볶는다.\",\"당근, 시금치, 양파, 버섯을 각각 볶는다.\",\"모든 재료를 한데 모아 간장, 설탕, 참기름으로 무친다.\",\"깨를 뿌려 완성한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["불고기" "Bulgogi" "찬" "얇게 썬 소고기를 간장과 배로 재워 구운 음식"
+       "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":4}" "[\"소고기\",\"간장\",\"배\",\"마늘\"]" "hot"
+       "30분(재움 포함)" "2인분" "하"
+       "[\"소고기를 얇게 포 뜨거나 불고기용으로 준비한다.\",\"배즙, 간장, 설탕, 다진 마늘, 참기름으로 양념을 만든다.\",\"고기에 양념을 넣고 30분 이상 재운다.\",\"팬이나 불판을 달궈 고기를 굽는다.\",\"파와 깨를 올려 완성한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["삼겹살" "Samgyeopsal" "찬" "돼지 삼겹살을 불판에 구워 쌈채소에 싸 먹는 음식"
+       "{\"spicy\":0,\"salty\":2,\"umami\":4}" "[\"돼지삼겹살\",\"쌈채소\",\"마늘\",\"쌈장\"]" "hot"
+       "20분" "2인분" "하"
+       "[\"삼겹살을 냉장고에서 꺼내 30분 실온 보관한다.\",\"불판을 센 불로 달군다.\",\"삼겹살을 올리고 타지 않게 뒤집어가며 굽는다.\",\"마늘, 김치를 함께 굽는다.\",\"쌈채소에 밥, 고기, 마늘, 쌈장을 올려 싸 먹는다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["갈비찜" "Galbijjim" "찬" "소갈비를 간장과 배, 당근과 함께 오래 조린 명절 음식"
+       "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":5}" "[\"소갈비\",\"간장\",\"배\",\"당근\",\"밤\"]" "hot"
+       "2시간" "4인분" "상"
+       "[\"갈비를 찬물에 1시간 담가 핏물을 뺀다.\",\"끓는 물에 갈비를 데쳐 불순물을 제거한다.\",\"간장, 배즙, 설탕, 마늘, 생강으로 양념을 만든다.\",\"냄비에 갈비와 양념을 넣고 물 1컵 붓고 뚜껑 덮어 1시간 조린다.\",\"당근, 밤, 대추를 넣고 30분 더 조려 윤기 나게 완성한다.\"]"])
+
     ;; 면 (3)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["냉면" "Naengmyeon" "면" "메밀면을 차가운 육수나 양념에 말아 먹는 여름 음식" "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"sour\":2}" "[\"메밀면\",\"육수\",\"오이\",\"달걀\"]" "cold"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["라면" "Ramyeon" "면" "인스턴트 면을 끓여 먹는 대중 음식" "{\"spicy\":3,\"salty\":4,\"umami\":4}" "[\"라면\",\"달걀\",\"대파\",\"김치\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["칼국수" "Kalguksu" "면" "칼로 썬 밀가루면을 바지락, 호박과 함께 끓인 국물 음식" "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"밀가루면\",\"바지락\",\"호박\",\"감자\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["냉면" "Naengmyeon" "면" "메밀면을 차가운 육수나 양념에 말아 먹는 여름 음식"
+       "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"sour\":2}" "[\"메밀면\",\"육수\",\"오이\",\"달걀\"]" "cold"
+       "30분" "1인분" "중"
+       "[\"소고기 양지를 삶아 육수를 만들고 식힌다.\",\"식힌 육수에 식초, 설탕, 소금으로 간한다.\",\"냉면 사리를 삶아 찬물에 씻어 물기를 뺀다.\",\"그릇에 면을 담고 차가운 육수를 붓는다.\",\"삶은 달걀, 오이채, 배를 올리고 겨자를 곁들인다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["라면" "Ramyeon" "면" "인스턴트 면을 끓여 먹는 대중 음식"
+       "{\"spicy\":3,\"salty\":4,\"umami\":4}" "[\"라면\",\"달걀\",\"대파\",\"김치\"]" "hot"
+       "5분" "1인분" "하"
+       "[\"냄비에 물 550ml를 붓고 끓인다.\",\"면과 스프, 건더기스프를 넣는다.\",\"3분간 끓이면서 면을 풀어준다.\",\"달걀과 파를 넣는다.\",\"국물 양을 조절해 그릇에 담는다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["칼국수" "Kalguksu" "면" "칼로 썬 밀가루면을 바지락, 호박과 함께 끓인 국물 음식"
+       "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"밀가루면\",\"바지락\",\"호박\",\"감자\"]" "hot"
+       "40분" "2인분" "중"
+       "[\"밀가루에 소금물을 넣어 반죽을 만들고 30분 휴지시킨다.\",\"반죽을 얇게 밀어 칼로 가늘게 썬다.\",\"바지락은 해감해 냄비에 넣고 물 3컵으로 육수를 낸다.\",\"육수에 면을 넣고 호박, 감자를 함께 끓인다.\",\"국간장으로 간하고 파를 올려 완성한다.\"]"])
+
     ;; 간식 (2)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["떡볶이" "Tteokbokki" "간식" "쌀떡을 고추장 양념에 볶은 매콤달콤한 길거리 음식" "{\"spicy\":4,\"sweet\":2,\"salty\":2}" "[\"쌀떡\",\"어묵\",\"고추장\",\"대파\"]" "hot"])
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["순대" "Sundae" "간식" "돼지창자에 당면, 선지를 채워 쪄낸 전통 음식" "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"돼지창자\",\"당면\",\"선지\",\"부추\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["떡볶이" "Tteokbokki" "간식" "쌀떡을 고추장 양념에 볶은 매콤달콤한 길거리 음식"
+       "{\"spicy\":4,\"sweet\":2,\"salty\":2}" "[\"쌀떡\",\"어묵\",\"고추장\",\"대파\"]" "hot"
+       "20분" "2인분" "하"
+       "[\"쌀떡을 찬물에 30분 불린다.\",\"고추장 2큰술, 고춧가루 1큰술, 설탕 1큰술, 간장 1큰술로 양념을 만든다.\",\"냄비에 물 2컵과 멸치 육수를 끓이고 양념을 푼다.\",\"떡과 어묵을 넣고 중불에서 조린다.\",\"파와 깨를 올려 완성한다.\"]"])
+
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["순대" "Sundae" "간식" "돼지창자에 당면, 선지를 채워 쪄낸 전통 음식"
+       "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"돼지창자\",\"당면\",\"선지\",\"부추\"]" "hot"
+       "1시간" "4인분" "상"
+       "[\"돼지창자를 소금으로 깨끗이 씻어 뒤집는다.\",\"불린 당면, 선지, 부추, 두부, 찹쌀을 섞어 소를 만든다.\",\"창자에 소를 70% 채우고 양끝을 묶는다.\",\"찜통에 40분 쪄낸다.\",\"먹기 좋게 썰어 소금, 새우젓, 초장에 찍어 먹는다.\"]"])
+
     ;; 음료 (1)
-    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["식혜" "Sikhye" "음료" "엿기름으로 삭힌 달콤한 쌀 음료. 명절 전통 음료" "{\"spicy\":0,\"sweet\":4,\"salty\":0}" "[\"쌀\",\"엿기름\",\"설탕\",\"생강\"]" "cold"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+      ["식혜" "Sikhye" "음료" "엿기름으로 삭힌 달콤한 쌀 음료. 명절 전통 음료"
+       "{\"spicy\":0,\"sweet\":4,\"salty\":0}" "[\"쌀\",\"엿기름\",\"설탕\",\"생강\"]" "cold"
+       "4시간" "6인분" "중"
+       "[\"엿기름 200g을 물 2L에 담가 1시간 우린 뒤 체로 거른다.\",\"고슬하게 지은 밥을 엿기름 물에 넣는다.\",\"60도 온도를 유지하며 3-4시간 삭힌다.\",\"밥알이 뜨면 밥알만 건져 냉수에 헹군다.\",\"국물을 냄비에 붓고 설탕과 생강을 넣어 끓인 뒤 식혀 밥알과 함께 담는다.\"]"])
+
     (println "✅ 시드 데이터 20개 입력 완료"))
   (println "✅ DB 기존 데이터 사용"))
 
 ;; ── 핸들러 ────────────────────────────────────────────────────
 
-(define HTML_PATH "public/index.html")
+(defn handle-health [$req]
+  (server-json (json-stringify {"ok" true "status" "ok" "version" "0.2.0"})))
 
 (defn handle-root [$req]
-  (server-html (file-read HTML_PATH)))
+  (server-html (file-read "public/index.html")))
 
-(defn handle-health [$req]
-  (server-json (json-stringify {"ok" true "status" "ok" "version" "0.1.0"})))
-
-;; GET /api/foods  ?q=  &category=  &page=  &size=
 (defn handle-foods-list [$req]
   (do
     (let [$q    (server-req-query $req "q")
@@ -60,14 +156,13 @@
       (let [$rows
         (if (nil? $q)
           (if (nil? $cat)
-            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods ORDER BY id LIMIT ? OFFSET ?" [$size $off])
-            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE category=? ORDER BY id LIMIT ? OFFSET ?" [$cat $size $off]))
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp,cook_time,servings,difficulty FROM foods ORDER BY id LIMIT ? OFFSET ?" [$size $off])
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp,cook_time,servings,difficulty FROM foods WHERE category=? ORDER BY id LIMIT ? OFFSET ?" [$cat $size $off]))
           (if (nil? $cat)
-            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE name LIKE ? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $size $off])
-            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE name LIKE ? AND category=? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $cat $size $off])))]
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp,cook_time,servings,difficulty FROM foods WHERE name LIKE ? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $size $off])
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp,cook_time,servings,difficulty FROM foods WHERE name LIKE ? AND category=? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $cat $size $off])))]
         (server-json (json-stringify {"ok" true "data" $rows "page" $page "size" $size}))))))
 
-;; GET /api/foods/:id
 (defn handle-food-detail [$req]
   (do
     (let [$id   (server-req-param $req "id")
@@ -77,11 +172,9 @@
         (server-status 404 (json-stringify {"ok" false "error" "음식을 찾을 수 없습니다"}))
         (server-json (json-stringify {"ok" true "data" $food}))))))
 
-;; GET /api/categories
 (defn handle-categories [$req]
   (server-json (json-stringify {"ok" true "data" (db_query DB "SELECT category, COUNT(*) as count FROM foods GROUP BY category ORDER BY count DESC" [])})))
 
-;; GET /api/foods/:id/related
 (defn handle-food-related [$req]
   (do
     (let [$id   (server-req-param $req "id")
@@ -90,20 +183,20 @@
       (if (nil? $food)
         (server-status 404 (json-stringify {"ok" false "error" "음식을 찾을 수 없습니다"}))
         (let [$cat  (get $food "category")
-              $related (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE category=? AND id!=? ORDER BY id LIMIT 5" [$cat $id])]
+              $related (db_query DB "SELECT id,name,name_en,category,description,serving_temp,cook_time,servings,difficulty FROM foods WHERE category=? AND id!=? ORDER BY id LIMIT 5" [$cat $id])]
           (server-json (json-stringify {"ok" true "data" $related "category" $cat})))))))
 
-;; POST /api/foods
 (defn handle-food-create [$req]
   (do
     (let [$body (json-parse (server-req-body $req))]
       (if (or (nil? (get $body "name")) (nil? (get $body "category")))
         (server-status 400 (json-stringify {"ok" false "error" "name과 category는 필수입니다"}))
         (do
-          (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)"
+          (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
             [(get $body "name") (get $body "name_en") (get $body "category")
-             (get $body "description") (get $body "taste_profile")
-             (get $body "main_ingredients") (get $body "serving_temp")])
+             (get $body "description") (get $body "taste_profile") (get $body "main_ingredients")
+             (get $body "serving_temp") (get $body "cook_time") (get $body "servings")
+             (get $body "difficulty") (get $body "recipe")])
           (let [$new (first (db_query DB "SELECT id FROM foods WHERE name=?" [(get $body "name")]))]
             (server-status 201 (json-stringify {"ok" true "id" (get $new "id")}))))))))
 
@@ -116,5 +209,5 @@
 (server-get  "/api/foods/:id/related"   "handle-food-related")
 (server-post "/api/foods"               "handle-food-create")
 
-(println (str "Food Wiki v0.1 :40410"))
+(println "Food Wiki v0.2 :40410")
 (server-start PORT)

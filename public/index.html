@@ -40,6 +40,11 @@ header span{font-size:1.5rem}
 .taste-label{width:48px;color:#666;flex-shrink:0}
 .taste-track{flex:1;height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden}
 .taste-fill{height:100%;border-radius:3px;background:#e8392b}
+.meta-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:4px;background:#f5f5f5;padding:4px 10px;border-radius:20px;font-size:0.8rem;color:#555}
+.recipe-steps{counter-reset:step;display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.recipe-step{display:flex;gap:10px;align-items:flex-start;font-size:0.88rem;line-height:1.6;color:#333}
+.recipe-step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;min-width:22px;height:22px;background:#e8392b;color:#fff;border-radius:50%;font-size:0.75rem;font-weight:700;margin-top:1px;flex-shrink:0}
 .related-list{display:flex;flex-direction:column;gap:6px}
 .related-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid #f0f0f0;border-radius:10px;cursor:pointer;transition:all .15s}
 .related-item:hover{border-color:#e8392b;background:#fff3f2}
@@ -167,8 +172,10 @@ async function openModal(id) {
 
   let tp = {};
   let mi = [];
+  let recipe = [];
   try { tp = typeof f.taste_profile === 'string' ? JSON.parse(f.taste_profile) : (f.taste_profile || {}); } catch(e) {}
   try { mi = typeof f.main_ingredients === 'string' ? JSON.parse(f.main_ingredients) : (f.main_ingredients || []); } catch(e) {}
+  try { recipe = typeof f.recipe === 'string' ? JSON.parse(f.recipe) : (f.recipe || []); } catch(e) {}
   const related = rr.data || [];
 
   const tasteBars = Object.entries(tp).map(function(entry) {
@@ -188,13 +195,25 @@ async function openModal(id) {
       '</div>';
   }).join('') : '<div style="color:#bbb;font-size:0.85rem">없음</div>';
 
+  const recipeHtml = recipe.length ? recipe.map(function(s) {
+    return '<div class="recipe-step">' + s + '</div>';
+  }).join('') : '';
+
+  const metaHtml =
+    (f.cook_time ? '<span class="meta-chip">⏱ ' + f.cook_time + '</span>' : '') +
+    (f.servings  ? '<span class="meta-chip">🍽 ' + f.servings  + '</span>' : '') +
+    (f.difficulty ? '<span class="meta-chip">📊 난이도 ' + f.difficulty + '</span>' : '') +
+    '<span class="meta-chip">' + (TEMP[f.serving_temp] || '') + '</span>';
+
   const body = document.getElementById('modal-body');
   body.innerHTML =
     '<div class="modal-emoji">' + (EMOJI[f.category] || '🍽️') + '</div>' +
     '<div class="modal-name">' + f.name + '</div>' +
-    '<div class="modal-en">' + (f.name_en || '') + ' · ' + (TEMP[f.serving_temp] || '') + '</div>' +
+    '<div class="modal-en">' + (f.name_en || '') + '</div>' +
+    '<div class="meta-row">' + metaHtml + '</div>' +
     '<p class="modal-desc">' + (f.description || '') + '</p>' +
     (mi.length ? '<div class="section-label">주재료</div><div class="tags">' + mi.map(function(i) { return '<span class="tag">' + i + '</span>'; }).join('') + '</div>' : '') +
+    (recipe.length ? '<div class="section-label">만드는 법</div><div class="recipe-steps">' + recipeHtml + '</div>' : '') +
     (Object.keys(tp).length ? '<div class="section-label">맛 프로필</div><div class="taste-bars">' + tasteBars + '</div>' : '') +
     '<div class="section-label">같은 카테고리</div><div class="related-list">' + relatedHtml + '</div>';
 
