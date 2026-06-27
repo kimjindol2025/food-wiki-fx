@@ -5,39 +5,45 @@
 (define DB "data/food-wiki.db")
 
 ;; ── DB 초기화 ─────────────────────────────────────────────────
-(db_exec DB "CREATE TABLE IF NOT EXISTS foods (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, name_en TEXT, category TEXT NOT NULL, description TEXT, taste_profile TEXT, main_ingredients TEXT, serving_temp TEXT, cook_time TEXT, servings TEXT, difficulty TEXT, recipe TEXT, region TEXT, classification TEXT, season TEXT, meal_time TEXT, history TEXT, pairs_with TEXT, drink_pairings TEXT, popular_combos TEXT, recommended_for TEXT, explore_tags TEXT, created_at TEXT DEFAULT (datetime('now')))" [])
+(db_exec DB "CREATE TABLE IF NOT EXISTS foods (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, name_en TEXT, category TEXT NOT NULL, description TEXT, taste_profile TEXT, main_ingredients TEXT, serving_temp TEXT, cook_time TEXT, servings TEXT, difficulty TEXT, recipe TEXT, region TEXT, classification TEXT, season TEXT, meal_time TEXT, history TEXT, pairs_with TEXT, drink_pairings TEXT, popular_combos TEXT, recommended_for TEXT, explore_tags TEXT, regional_variations TEXT, nutrition TEXT, allergy_info TEXT, world_similar TEXT, created_at TEXT DEFAULT (datetime('now')))" [])
 
 ;; seed.json에서 로드
+(defn insert-food [$f]
+  (db_exec DB
+    "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe,region,classification,season,meal_time,history,pairs_with,drink_pairings,popular_combos,recommended_for,explore_tags,regional_variations,nutrition,allergy_info,world_similar) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    [(get $f "name")
+     (get $f "name_en")
+     (get $f "category")
+     (get $f "description")
+     (json-stringify (get $f "taste_profile"))
+     (json-stringify (get $f "main_ingredients"))
+     (get $f "serving_temp")
+     (get $f "cook_time")
+     (get $f "servings")
+     (get $f "difficulty")
+     (json-stringify (get $f "recipe"))
+     (get $f "region")
+     (json-stringify (get $f "classification"))
+     (get $f "season")
+     (json-stringify (get $f "meal_time"))
+     (json-stringify (get $f "history"))
+     (json-stringify (get $f "pairs_with"))
+     (json-stringify (get $f "drink_pairings"))
+     (json-stringify (get $f "popular_combos"))
+     (json-stringify (get $f "recommended_for"))
+     (json-stringify (get $f "explore_tags"))
+     (json-stringify (get $f "regional_variations"))
+     (json-stringify (get $f "nutrition"))
+     (json-stringify (get $f "allergy_info"))
+     (json-stringify (get $f "world_similar"))]))
+
 (if (= 0 (get (first (db_query DB "SELECT COUNT(*) AS c FROM foods" [])) "c"))
   (do
-    (let [$seeds (json-parse (file-read "data/seed.json"))]
-      (map
-        (fn [$f]
-          (db_exec DB
-            "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp,cook_time,servings,difficulty,recipe,region,classification,season,meal_time,history,pairs_with,drink_pairings,popular_combos,recommended_for,explore_tags) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
-            [(get $f "name")
-             (get $f "name_en")
-             (get $f "category")
-             (get $f "description")
-             (json-stringify (get $f "taste_profile"))
-             (json-stringify (get $f "main_ingredients"))
-             (get $f "serving_temp")
-             (get $f "cook_time")
-             (get $f "servings")
-             (get $f "difficulty")
-             (json-stringify (get $f "recipe"))
-             (get $f "region")
-             (json-stringify (get $f "classification"))
-             (get $f "season")
-             (json-stringify (get $f "meal_time"))
-             (json-stringify (get $f "history"))
-             (json-stringify (get $f "pairs_with"))
-             (json-stringify (get $f "drink_pairings"))
-             (json-stringify (get $f "popular_combos"))
-             (json-stringify (get $f "recommended_for"))
-             (json-stringify (get $f "explore_tags"))]))
-        $seeds))
-    (println "✅ 시드 데이터 입력 완료"))
+    (let [$seeds1 (json-parse (file-read "data/seed.json"))
+          $seeds2 (json-parse (file-read "data/seed-extra.json"))]
+      (map insert-food $seeds1)
+      (map insert-food $seeds2))
+    (println "✅ 시드 데이터 입력 완료 (50개)"))
   (println "✅ DB 기존 데이터 사용"))
 
 ;; ── 핸들러 ────────────────────────────────────────────────────

@@ -144,6 +144,22 @@ header p{font-size:.75rem;opacity:.8;margin-top:1px}
 .rec-item{font-size:.84rem;color:#444;padding:5px 0;display:flex;align-items:flex-start;gap:7px}
 .rec-icon{flex-shrink:0;margin-top:1px}
 
+/* 영양 정보 */
+.nutrition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nut-card{background:#fafaf8;border-radius:10px;padding:10px 8px;text-align:center}
+.nut-val{font-size:1.1rem;font-weight:800;color:#1a1a1a;margin-bottom:2px}
+.nut-label{font-size:.68rem;color:#bbb;font-weight:500}
+
+/* 지역 변형 */
+.region-list{display:flex;flex-direction:column;gap:6px}
+.region-item{display:flex;gap:8px;font-size:.84rem;padding:6px 0;border-bottom:1px solid #f5f5f5}
+.region-item:last-child{border-bottom:none}
+.region-name{font-weight:700;color:#e8392b;flex-shrink:0;min-width:64px}
+
+/* 알레르기 */
+.allergy-list{display:flex;flex-wrap:wrap;gap:5px}
+.allergy-tag{padding:3px 10px;background:#fff8e1;border:1.5px solid #ffd54f;border-radius:12px;font-size:.75rem;color:#f57f17;font-weight:600}
+
 /* 레시피 */
 .recipe-steps{display:flex;flex-direction:column;gap:10px}
 .r-step{display:flex;gap:10px;align-items:flex-start}
@@ -676,11 +692,40 @@ async function openModal(id) {
     '</div>';
   }).join('');
 
+  /* ── 영양 정보 ── */
+  const nutr = parseJ(f.nutrition, null);
+  const nutrHtml = nutr ?
+    '<div class="nutrition-grid">' +
+    '<div class="nut-card"><div class="nut-val">' + (nutr.calories||0) + '</div><div class="nut-label">kcal</div></div>' +
+    '<div class="nut-card"><div class="nut-val">' + (nutr.protein||0) + 'g</div><div class="nut-label">단백질</div></div>' +
+    '<div class="nut-card"><div class="nut-val">' + (nutr.carbs||0) + 'g</div><div class="nut-label">탄수화물</div></div>' +
+    '<div class="nut-card"><div class="nut-val">' + (nutr.fat||0) + 'g</div><div class="nut-label">지방</div></div>' +
+    '</div>' : '';
+
+  /* ── 지역 변형 ── */
+  const regv = parseJ(f.regional_variations, null);
+  const regvHtml = (regv && Object.keys(regv).length) ?
+    '<div class="region-list">' +
+    Object.entries(regv).map(function(e) {
+      return '<div class="region-item"><span class="region-name">📍 ' + e[0] + '</span><span>' + e[1] + '</span></div>';
+    }).join('') +
+    '</div>' : '';
+
+  /* ── 알레르기 ── */
+  const allergy = parseJ(f.allergy_info, []);
+  const allergyHtml = allergy.length ?
+    '<div class="allergy-list">' + allergy.map(function(a) {
+      return '<span class="allergy-tag">⚠️ ' + a + '</span>';
+    }).join('') + '</div>' : '';
+
   /* ── 위키 탭 ── */
   document.getElementById('tab-wiki').innerHTML =
     (infoHtml    ? '<div class="sec"><div class="sec-title">🌏 음식 정보</div>' + infoHtml + '</div>' : '') +
+    (nutrHtml    ? '<div class="sec"><div class="sec-title">🥗 영양 정보 (1인분)</div>' + nutrHtml + '</div>' : '') +
+    (allergyHtml ? '<div class="sec"><div class="sec-title">⚠️ 알레르기 주의</div>' + allergyHtml + '</div>' : '') +
     (tasteHtml   ? '<div class="sec"><div class="sec-title">😋 맛 DNA</div>' + tasteHtml + '</div>' : '') +
     (simHtml     ? '<div class="sec"><div class="sec-title">📊 Similarity</div>' + simHtml + '</div>' : '') +
+    (regvHtml    ? '<div class="sec"><div class="sec-title">🗺 지역별 변형</div>' + regvHtml + '</div>' : '') +
     (graphHtml   ? '<div class="sec"><div class="sec-title">🧬 음식 그래프</div>' + graphHtml + '</div>' : '') +
     (histHtml    ? '<div class="sec"><div class="sec-title">🏛 역사</div>' + histHtml + '</div>' : '') +
     (comboHtml   ? '<div class="sec"><div class="sec-title">📈 인기 조합</div><div class="combo-list">' + comboHtml + '</div></div>' : '') +
