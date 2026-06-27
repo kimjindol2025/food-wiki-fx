@@ -41,6 +41,9 @@
 
 ;; ── 핸들러 ────────────────────────────────────────────────────
 
+(defn handle-root [$req]
+  (server-json (json-stringify {"ok" true "name" "Food Wiki API" "version" "0.1.0" "endpoints" ["/health" "/api/foods" "/api/foods/:id" "/api/categories" "/api/foods/:id/related"]})))
+
 (defn handle-health [$req]
   (server-json (json-stringify {"ok" true "status" "ok" "version" "0.1.0"})))
 
@@ -103,6 +106,7 @@
             (server-status 201 (json-stringify {"ok" true "id" (get $new "id")}))))))))
 
 ;; ── 라우트 ────────────────────────────────────────────────────
+(server-get  "/"                        "handle-root")
 (server-get  "/health"                  "handle-health")
 (server-get  "/api/foods"               "handle-foods-list")
 (server-get  "/api/foods/:id"           "handle-food-detail")
