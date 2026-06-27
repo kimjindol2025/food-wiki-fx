@@ -3833,5 +3833,1105 @@
         "desc": "일본 채소 절임"
       }
     ]
+  },
+  {
+    "name": "파김치",
+    "name_en": "Pa Kimchi",
+    "category": "찬",
+    "description": "쪽파를 통째로 담근 김치. 파의 매운향과 젓갈이 어우러진 깊은 맛의 별미 김치.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 3,
+      "sweet": 1,
+      "sour": 3,
+      "umami": 3,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "쪽파",
+      "고춧가루",
+      "멸치액젓",
+      "새우젓",
+      "마늘"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "2일(숙성)",
+    "servings": "쪽파 1단",
+    "difficulty": "하",
+    "region": "전국 (전라도 강세)",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류"
+    ],
+    "season": "봄",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "파의 주산지 전라도에서 발전한 봄철 별미 김치.",
+      "feature": "쪽파의 향이 살아있어 돼지고기·삼겹살과 잘 어울린다. 빠르게 익어 2-3일이면 먹을 수 있다.",
+      "international_names": [
+        "Green Onion Kimchi",
+        "Pa Kimchi",
+        "葱泡菜"
+      ]
+    },
+    "pairs_with": [
+      "삼겹살",
+      "보쌈",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "막걸리",
+      "소주"
+    ],
+    "popular_combos": [
+      "파김치 + 삼겹살",
+      "파김치 + 보쌈",
+      "파김치 볶음"
+    ],
+    "recommended_for": [
+      "파 좋아함",
+      "삼겹살 안주 찾는 중",
+      "봄 제철 김치 원함"
+    ],
+    "explore_tags": [
+      "파",
+      "봄",
+      "발효",
+      "김치 종류",
+      "삼겹살 안주"
+    ],
+    "recipe": [
+      "쪽파를 다듬어 소금에 30분 절인다.",
+      "고춧가루 3큰술, 멸치액젓 2큰술, 새우젓 1큰술, 다진 마늘로 양념을 만든다.",
+      "절인 쪽파에 양념을 바른다.",
+      "파를 묶음씩 돌돌 말아 용기에 담는다.",
+      "실온 1일 후 냉장 보관하며 2-3일이면 먹을 수 있다."
+    ],
+    "regional_variations": {
+      "전라도": "젓갈 강하고 감칠맛 깊음",
+      "서울·경기": "담백하게",
+      "경상도": "마늘 많고 맵게"
+    },
+    "nutrition": {
+      "calories": 16,
+      "protein": 1,
+      "carbs": 3,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)",
+      "갑각류(새우젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "네기 피클",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 55,
+        "desc": "파 절임"
+      },
+      {
+        "name": "녹색 양파 피클",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "pct": 45,
+        "desc": "파 피클"
+      }
+    ]
+  },
+  {
+    "name": "오이소박이",
+    "name_en": "Oi Sobagi",
+    "category": "찬",
+    "description": "오이에 열십자로 칼집을 내 부추·고춧가루 양념을 소처럼 넣어 담근 여름 김치.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 2,
+      "sweet": 0,
+      "sour": 2,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "오이",
+      "부추",
+      "고춧가루",
+      "마늘",
+      "생강"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "1일(숙성)",
+    "servings": "오이 5개",
+    "difficulty": "중",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류"
+    ],
+    "season": "여름",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "여름 제철 오이를 활용한 시원한 계절 김치. 빠르게 숙성돼 하루 만에 먹는다.",
+      "feature": "오이의 아삭함과 부추의 향이 핵심. 너무 오래 두면 흐물해지므로 빠르게 소비.",
+      "international_names": [
+        "Stuffed Cucumber Kimchi",
+        "Oi Sobagi",
+        "黄瓜泡菜"
+      ]
+    },
+    "pairs_with": [
+      "냉면",
+      "비빔국수",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "보리차",
+      "물"
+    ],
+    "popular_combos": [
+      "오이소박이 + 냉면",
+      "오이소박이 + 비빔밥"
+    ],
+    "recommended_for": [
+      "여름 시원한 김치 원함",
+      "오이 좋아함",
+      "아삭한 식감 선호"
+    ],
+    "explore_tags": [
+      "오이",
+      "여름음식",
+      "아삭",
+      "김치 종류",
+      "부추"
+    ],
+    "recipe": [
+      "오이를 3cm 길이로 잘라 열십자 칼집을 낸다.",
+      "소금물에 30분 절인 뒤 물기를 뺀다.",
+      "부추, 고춧가루, 다진 마늘·생강, 멸치액젓으로 소를 만든다.",
+      "오이 칼집 사이에 소를 꼭꼭 채워 넣는다.",
+      "용기에 담아 실온 반나절 후 냉장 보관한다."
+    ],
+    "regional_variations": {
+      "전국": "부추+고춧가루 기본",
+      "전라도": "갓 추가",
+      "경상도": "마늘 많이"
+    },
+    "nutrition": {
+      "calories": 14,
+      "protein": 1,
+      "carbs": 3,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "쓰케모노(오이)",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 65,
+        "desc": "오이 절임"
+      },
+      {
+        "name": "피클드 큐컴버",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "pct": 58,
+        "desc": "오이 피클"
+      }
+    ]
+  },
+  {
+    "name": "갓김치",
+    "name_en": "Gat Kimchi",
+    "category": "찬",
+    "description": "여수산 돌산갓을 담근 향긋하고 칼칼한 전남 대표 김치. 특유의 알싸한 향이 특징.",
+    "taste_profile": {
+      "spicy": 4,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 3,
+      "umami": 3,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "돌산갓",
+      "고춧가루",
+      "멸치액젓",
+      "마늘",
+      "생강"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "3일(숙성)",
+    "servings": "갓 1단",
+    "difficulty": "중",
+    "region": "전라남도 여수·돌산",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류",
+      "지역 특산"
+    ],
+    "season": "겨울",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "여수 돌산도의 돌산갓이 원료. 섬 기후에서 자란 갓의 향이 본토와 달라 명물이 됨.",
+      "feature": "갓의 알싸한 향과 칼칼한 맛이 독특. 여수 여행 필수 기념품.",
+      "international_names": [
+        "Mustard Leaf Kimchi",
+        "Gat Kimchi",
+        "芥菜泡菜"
+      ]
+    },
+    "pairs_with": [
+      "돼지고기",
+      "삼겹살",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "막걸리",
+      "소주"
+    ],
+    "popular_combos": [
+      "갓김치 + 삼겹살",
+      "갓김치 + 보쌈",
+      "갓김치찌개"
+    ],
+    "recommended_for": [
+      "향 강한 김치 좋아함",
+      "지역 특산 김치 체험",
+      "여수 음식 문화 관심"
+    ],
+    "explore_tags": [
+      "갓",
+      "여수",
+      "지역특산",
+      "향긋",
+      "김치 종류"
+    ],
+    "recipe": [
+      "돌산갓을 씻어 소금에 1시간 절인다.",
+      "절인 갓을 씻어 물기를 뺀다.",
+      "고춧가루 4큰술, 멸치액젓 3큰술, 다진 마늘·생강으로 양념을 만든다.",
+      "갓에 양념을 고루 버무린다.",
+      "용기에 눌러 담아 실온 1-2일 후 냉장 보관한다."
+    ],
+    "regional_variations": {
+      "여수 돌산": "원조, 향 강함",
+      "전라도 내륙": "일반 갓 사용",
+      "경상도": "드물게 존재"
+    },
+    "nutrition": {
+      "calories": 18,
+      "protein": 2,
+      "carbs": 3,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "머스터드 피클",
+        "country": "독일",
+        "flag": "🇩🇪",
+        "pct": 50,
+        "desc": "겨자 채소 절임"
+      },
+      {
+        "name": "카라시 쓰케모노",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 55,
+        "desc": "겨자잎 절임"
+      }
+    ]
+  },
+  {
+    "name": "깻잎김치",
+    "name_en": "Kkaennip Kimchi",
+    "category": "찬",
+    "description": "깻잎을 켜켜이 쌓아 간장 양념을 스며들게 한 경상도 대표 밑반찬. 향긋하고 짭짤하다.",
+    "taste_profile": {
+      "spicy": 2,
+      "salty": 3,
+      "sweet": 1,
+      "sour": 1,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "깻잎",
+      "간장",
+      "고춧가루",
+      "마늘",
+      "참깨"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "1일(숙성)",
+    "servings": "깻잎 50장",
+    "difficulty": "하",
+    "region": "경상도 강세",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류"
+    ],
+    "season": "여름",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "경상도 지방에서 여름철 깻잎이 풍성할 때 담그기 시작한 밑반찬.",
+      "feature": "깻잎 특유의 향이 입맛을 돋운다. 밥 위에 올려 먹으면 밥도둑.",
+      "international_names": [
+        "Perilla Leaf Kimchi",
+        "Kkaennip Kimchi",
+        "紫苏叶泡菜"
+      ]
+    },
+    "pairs_with": [
+      "흰쌀밥",
+      "삼겹살",
+      "된장찌개"
+    ],
+    "drink_pairings": [
+      "보리차",
+      "물"
+    ],
+    "popular_combos": [
+      "깻잎김치 + 밥",
+      "깻잎김치 + 삼겹살 쌈"
+    ],
+    "recommended_for": [
+      "깻잎 좋아함",
+      "향긋한 밑반찬 원함",
+      "경상도 음식 문화 체험",
+      "밥도둑 반찬 찾는 중"
+    ],
+    "explore_tags": [
+      "깻잎",
+      "경상도",
+      "향긋",
+      "간장",
+      "김치 종류"
+    ],
+    "recipe": [
+      "깻잎을 씻어 물기를 뺀다.",
+      "간장 3큰술, 고춧가루 1큰술, 다진 마늘, 참기름, 설탕, 깨로 양념을 만든다.",
+      "깻잎 2-3장씩 겹쳐 양념을 켜켜이 바른다.",
+      "밀폐용기에 꼭 눌러 담는다.",
+      "냉장고에서 하루 숙성 후 먹는다."
+    ],
+    "regional_variations": {
+      "경상도": "간장 기반 짭짤",
+      "전라도": "젓갈 추가",
+      "서울": "고춧가루 더 추가"
+    },
+    "nutrition": {
+      "calories": 22,
+      "protein": 2,
+      "carbs": 3,
+      "fat": 1
+    },
+    "allergy_info": [
+      "대두(간장)",
+      "참깨"
+    ],
+    "world_similar": [
+      {
+        "name": "시소 쓰케모노",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 78,
+        "desc": "깻잎 절임"
+      },
+      {
+        "name": "바질 페스토 잎",
+        "country": "이탈리아",
+        "flag": "🇮🇹",
+        "pct": 35,
+        "desc": "허브 잎 요리"
+      }
+    ]
+  },
+  {
+    "name": "고들빼기김치",
+    "name_en": "Godulbaegi Kimchi",
+    "category": "찬",
+    "description": "쌉쌀한 고들빼기 나물을 담근 전라도 대표 발효 김치. 씁쓸하고 매운 강한 맛이 특징.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 3,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "고들빼기",
+      "고춧가루",
+      "멸치액젓",
+      "마늘",
+      "생강"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "7일(숙성)",
+    "servings": "고들빼기 1단",
+    "difficulty": "상",
+    "region": "전라도",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류",
+      "지역 특산"
+    ],
+    "season": "가을",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "전라도 지방의 가을 채취 고들빼기를 활용한 전통 김치. 소금물에 오래 우려야 쓴맛이 빠진다.",
+      "feature": "씁쓸한 맛 때문에 호불호가 강하게 갈리는 김치. 전라도 밥상의 개성.",
+      "international_names": [
+        "Hawkweed Lettuce Kimchi",
+        "Godulbaegi Kimchi",
+        "苦菜泡菜"
+      ]
+    },
+    "pairs_with": [
+      "흰쌀밥",
+      "된장찌개",
+      "돼지고기"
+    ],
+    "drink_pairings": [
+      "막걸리",
+      "보리차"
+    ],
+    "popular_combos": [
+      "고들빼기김치 + 보리밥",
+      "고들빼기김치 + 삼겹살"
+    ],
+    "recommended_for": [
+      "씁쓸한 맛 좋아함",
+      "전라도 향토 음식 체험",
+      "쓴맛 발효 음식 관심",
+      "개성 강한 밑반찬 원함"
+    ],
+    "explore_tags": [
+      "고들빼기",
+      "전라도",
+      "씁쓸",
+      "지역특산",
+      "김치 종류"
+    ],
+    "recipe": [
+      "고들빼기를 소금물에 3-5일 담가 쓴맛을 뺀다.",
+      "물에 헹궈 물기를 뺀다.",
+      "고춧가루, 멸치액젓, 마늘, 생강으로 양념을 만든다.",
+      "고들빼기에 양념을 버무린다.",
+      "7일 이상 숙성시켜야 맛이 든다."
+    ],
+    "regional_variations": {
+      "전라도": "정통 방식, 오래 우림",
+      "경상도": "드물게 존재"
+    },
+    "nutrition": {
+      "calories": 20,
+      "protein": 2,
+      "carbs": 4,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "치커리 피클",
+        "country": "이탈리아",
+        "flag": "🇮🇹",
+        "pct": 48,
+        "desc": "쓴 채소 절임"
+      },
+      {
+        "name": "라디키오 마리나타",
+        "country": "이탈리아",
+        "flag": "🇮🇹",
+        "pct": 45,
+        "desc": "쓴맛 채소 발효"
+      }
+    ]
+  },
+  {
+    "name": "묵은지",
+    "name_en": "Mukeunji",
+    "category": "찬",
+    "description": "1년 이상 장기 발효시킨 신 배추김치. 강한 산미와 깊은 발효 향이 특징인 숙성의 정점.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 5,
+      "umami": 4,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "배추김치(1년이상)"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "365일+(발효)",
+    "servings": "1포기",
+    "difficulty": "하(시간 필요)",
+    "region": "전국 (전라도 유명)",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류",
+      "장기 발효"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "김장 후 오래 두고 먹다 남은 김치가 자연스럽게 묵은지가 된 것이 기원.",
+      "feature": "보쌈·삼겹살·묵은지찌개에 필수. 신맛이 강해 고기와 최고 궁합.",
+      "international_names": [
+        "Aged Kimchi",
+        "Mukeunji",
+        "陈年泡菜"
+      ]
+    },
+    "pairs_with": [
+      "삼겹살",
+      "보쌈",
+      "돼지고기",
+      "두부"
+    ],
+    "drink_pairings": [
+      "소주",
+      "막걸리"
+    ],
+    "popular_combos": [
+      "묵은지 + 삼겹살",
+      "묵은지찌개",
+      "묵은지 + 두부"
+    ],
+    "recommended_for": [
+      "강한 발효 맛 좋아함",
+      "삼겹살 안주 찾는 중",
+      "깊은 감칠맛 원함",
+      "발효 음식 마니아"
+    ],
+    "explore_tags": [
+      "발효",
+      "숙성",
+      "신맛",
+      "장기발효",
+      "김치 종류"
+    ],
+    "recipe": [
+      "일반 배추김치를 담근다.",
+      "서늘한 곳(땅속·김치냉장고)에서 1년 이상 숙성시킨다.",
+      "신맛이 강해지고 색이 짙어지면 완성.",
+      "먹기 전 물에 살짝 씻어 신맛을 조절할 수 있다.",
+      "그대로 먹거나 찌개·볶음에 활용한다."
+    ],
+    "regional_variations": {
+      "전라도": "2-3년 이상 숙성",
+      "경상도": "1년 내외",
+      "서울": "김치냉장고 저온 숙성"
+    },
+    "nutrition": {
+      "calories": 20,
+      "protein": 2,
+      "carbs": 4,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)",
+      "갑각류(새우젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "사우어크라우트 (숙성)",
+        "country": "독일",
+        "flag": "🇩🇪",
+        "pct": 75,
+        "desc": "장기 발효 양배추"
+      },
+      {
+        "name": "숙성 치즈 (비유)",
+        "country": "유럽",
+        "flag": "🌍",
+        "pct": 40,
+        "desc": "장기 발효 식품 개념"
+      }
+    ]
+  },
+  {
+    "name": "나박김치",
+    "name_en": "Nabak Kimchi",
+    "category": "찬",
+    "description": "무와 배추를 얇게 네모나게 썰어 빨간 물에 담근 물김치. 시원하고 담백한 국물이 특징.",
+    "taste_profile": {
+      "spicy": 1,
+      "salty": 2,
+      "sweet": 1,
+      "sour": 3,
+      "umami": 1,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "무",
+      "배추",
+      "파",
+      "마늘",
+      "고춧가루"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "2일(숙성)",
+    "servings": "4인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "물김치",
+      "김치 종류"
+    ],
+    "season": "봄·여름",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "무를 나박나박 얇게 썬다는 의미에서 나박김치. 물이 풍부한 시원한 물김치.",
+      "feature": "국물이 많아 음료처럼 마시기도. 소화가 잘 돼 궁중 음식에도 등장.",
+      "international_names": [
+        "Radish Water Kimchi",
+        "Nabak Kimchi",
+        "萝卜水泡菜"
+      ]
+    },
+    "pairs_with": [
+      "잡채",
+      "갈비찜",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "물",
+      "보리차"
+    ],
+    "popular_combos": [
+      "나박김치 + 고기 요리",
+      "나박김치 국물 마시기"
+    ],
+    "recommended_for": [
+      "맵지 않은 물김치 원함",
+      "국물 있는 김치 선호",
+      "궁중 음식 체험",
+      "소화 도움 필요"
+    ],
+    "explore_tags": [
+      "물김치",
+      "담백",
+      "무",
+      "봄",
+      "김치 종류"
+    ],
+    "recipe": [
+      "무와 배추를 얇게 네모로 썬다.",
+      "소금에 30분 절인 뒤 씻어 물기를 뺀다.",
+      "고춧가루를 체에 내려 빨간 물을 만든다.",
+      "파, 마늘, 생강을 넣고 소금물로 간한다.",
+      "재료를 넣고 실온 1일 후 냉장 보관한다."
+    ],
+    "regional_variations": {
+      "서울·경기": "담백하고 깔끔",
+      "전라도": "국물에 젓갈 추가",
+      "궁중식": "파 없이 화려한 고명"
+    },
+    "nutrition": {
+      "calories": 12,
+      "protein": 0,
+      "carbs": 3,
+      "fat": 0
+    },
+    "allergy_info": [],
+    "world_similar": [
+      {
+        "name": "피클드 래디시 워터",
+        "country": "유럽",
+        "flag": "🌍",
+        "pct": 52,
+        "desc": "무 물 절임"
+      },
+      {
+        "name": "동치미 변형",
+        "country": "한국",
+        "flag": "🇰🇷",
+        "pct": 80,
+        "desc": "같은 물김치 계열"
+      }
+    ]
+  },
+  {
+    "name": "겉절이",
+    "name_en": "Geotjeori",
+    "category": "찬",
+    "description": "배추를 살짝 절여 바로 무친 생김치. 발효 없이 신선하고 아삭하게 바로 먹는 즉석 김치.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 2,
+      "sweet": 1,
+      "sour": 1,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "배추",
+      "고춧가루",
+      "파",
+      "마늘",
+      "참기름"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "30분",
+    "servings": "2인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "생김치",
+      "밑반찬",
+      "김치 종류"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "발효를 기다릴 시간이 없을 때 바로 무쳐 먹는 즉석 김치. 삼겹살집 필수 반찬.",
+      "feature": "신선하고 아삭한 식감. 삼겹살·고기 구이와 가장 잘 어울리는 김치.",
+      "international_names": [
+        "Fresh Kimchi",
+        "Geotjeori",
+        "生泡菜"
+      ]
+    },
+    "pairs_with": [
+      "삼겹살",
+      "돼지갈비",
+      "순두부찌개"
+    ],
+    "drink_pairings": [
+      "소주",
+      "막걸리"
+    ],
+    "popular_combos": [
+      "겉절이 + 삼겹살",
+      "겉절이 + 고기 구이"
+    ],
+    "recommended_for": [
+      "신선한 김치 원함",
+      "바로 만들어 먹을 것",
+      "삼겹살 곁들이기",
+      "아삭한 식감 선호"
+    ],
+    "explore_tags": [
+      "생김치",
+      "아삭",
+      "즉석",
+      "삼겹살",
+      "김치 종류"
+    ],
+    "recipe": [
+      "배추를 먹기 좋게 썬다.",
+      "소금에 10-15분 가볍게 절인다.",
+      "고춧가루 2큰술, 다진 마늘, 참기름, 설탕, 멸치액젓으로 양념을 만든다.",
+      "절인 배추에 양념을 넣고 파와 함께 버무린다.",
+      "바로 먹는다."
+    ],
+    "regional_variations": {
+      "전국": "참기름+고춧가루 기본",
+      "전라도": "젓갈 추가",
+      "서울": "달콤하게"
+    },
+    "nutrition": {
+      "calories": 18,
+      "protein": 1,
+      "carbs": 4,
+      "fat": 1
+    },
+    "allergy_info": [
+      "생선(멸치액젓)",
+      "참깨"
+    ],
+    "world_similar": [
+      {
+        "name": "콜슬로",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "pct": 55,
+        "desc": "신선 양배추 무침"
+      },
+      {
+        "name": "인삼 나마스",
+        "country": "인도네시아",
+        "flag": "🇮🇩",
+        "pct": 48,
+        "desc": "채소 생무침"
+      }
+    ]
+  },
+  {
+    "name": "부추김치",
+    "name_en": "Buchu Kimchi",
+    "category": "찬",
+    "description": "부추를 멸치액젓과 고춧가루로 양념한 경상도 대표 밑반찬. 향긋하고 자극적인 맛이 특징.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 2,
+      "umami": 3,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "부추",
+      "고춧가루",
+      "멸치액젓",
+      "마늘",
+      "참깨"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "1일(숙성)",
+    "servings": "부추 1단",
+    "difficulty": "하",
+    "region": "경상도 강세",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류"
+    ],
+    "season": "봄·여름",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "경상도 지방에서 봄철 제철 부추를 활용해 발전한 밑반찬.",
+      "feature": "부추의 강한 향이 핵심. 삼겹살·돼지고기와 찰떡궁합.",
+      "international_names": [
+        "Chive Kimchi",
+        "Buchu Kimchi",
+        "韭菜泡菜"
+      ]
+    },
+    "pairs_with": [
+      "삼겹살",
+      "돼지국밥",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "소주",
+      "막걸리"
+    ],
+    "popular_combos": [
+      "부추김치 + 삼겹살",
+      "부추김치 + 돼지국밥"
+    ],
+    "recommended_for": [
+      "부추 좋아함",
+      "경상도 음식 체험",
+      "향 강한 밑반찬 원함"
+    ],
+    "explore_tags": [
+      "부추",
+      "경상도",
+      "봄",
+      "향긋",
+      "김치 종류"
+    ],
+    "recipe": [
+      "부추를 4cm 길이로 자른다.",
+      "고춧가루 2큰술, 멸치액젓 2큰술, 다진 마늘, 깨, 참기름으로 양념을 만든다.",
+      "부추에 양념을 가볍게 버무린다.",
+      "냉장고에서 하루 숙성 후 먹는다.",
+      "오래 두면 물이 생기므로 3-4일 안에 소비한다."
+    ],
+    "regional_variations": {
+      "경상도": "멸치액젓 강하게",
+      "전라도": "새우젓 추가",
+      "서울": "담백하게"
+    },
+    "nutrition": {
+      "calories": 20,
+      "protein": 2,
+      "carbs": 3,
+      "fat": 1
+    },
+    "allergy_info": [
+      "생선(멸치액젓)",
+      "참깨"
+    ],
+    "world_similar": [
+      {
+        "name": "차이브 피클",
+        "country": "유럽",
+        "flag": "🌍",
+        "pct": 55,
+        "desc": "부추류 절임"
+      },
+      {
+        "name": "니라 쓰케모노",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 68,
+        "desc": "부추 절임"
+      }
+    ]
+  },
+  {
+    "name": "양배추김치",
+    "name_en": "Yangbaechu Kimchi",
+    "category": "찬",
+    "description": "양배추를 배추 대신 활용한 현대식 김치. 달콤하고 아삭한 식감에 빨리 담글 수 있어 인기.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 2,
+      "sweet": 2,
+      "sour": 2,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "양배추",
+      "고춧가루",
+      "마늘",
+      "생강",
+      "멸치액젓"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "1일(숙성)",
+    "servings": "양배추 반 통",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "발효 음식",
+      "밑반찬",
+      "김치 종류",
+      "현대식"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "배추가 귀하거나 비쌀 때 대체재로 활용. 현대에는 저렴하고 담기 쉬워 자취생에게 인기.",
+      "feature": "배추김치보다 덜 질기고 달콤한 맛. 자취 필수 김치로 불림.",
+      "international_names": [
+        "Cabbage Kimchi",
+        "Yangbaechu Kimchi",
+        "卷心菜泡菜"
+      ]
+    },
+    "pairs_with": [
+      "라면",
+      "볶음밥",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "보리차",
+      "물"
+    ],
+    "popular_combos": [
+      "양배추김치 + 라면",
+      "양배추김치 볶음밥"
+    ],
+    "recommended_for": [
+      "배추김치 쉬운 버전 원함",
+      "자취생",
+      "빨리 담그고 싶음",
+      "양배추 좋아함"
+    ],
+    "explore_tags": [
+      "양배추",
+      "현대식",
+      "자취",
+      "간편",
+      "김치 종류"
+    ],
+    "recipe": [
+      "양배추를 큼직하게 썬다.",
+      "소금에 1시간 절인 뒤 씻어 물기를 뺀다.",
+      "고춧가루 3큰술, 멸치액젓 2큰술, 다진 마늘, 생강, 설탕으로 양념을 만든다.",
+      "양배추에 양념을 버무린다.",
+      "실온 반나절 후 냉장 보관하며 하루면 먹을 수 있다."
+    ],
+    "regional_variations": {
+      "전국": "고춧가루+멸치액젓 기본",
+      "퓨전": "새우젓+갓 추가"
+    },
+    "nutrition": {
+      "calories": 16,
+      "protein": 1,
+      "carbs": 4,
+      "fat": 0
+    },
+    "allergy_info": [
+      "생선(멸치액젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "사우어크라우트",
+        "country": "독일",
+        "flag": "🇩🇪",
+        "pct": 82,
+        "desc": "양배추 발효 절임"
+      },
+      {
+        "name": "코울슬로 피클",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "pct": 62,
+        "desc": "양배추 절임 반찬"
+      }
+    ]
   }
 ]
