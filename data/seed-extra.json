@@ -7600,5 +7600,1098 @@
         "desc": "검은깨 쌀죽"
       }
     ]
+  },
+  {
+    "name": "빈대떡",
+    "name_en": "Bindaetteok",
+    "category": "간식",
+    "description": "불린 녹두를 갈아 돼지고기·숙주·김치를 넣고 기름에 지진 전통 전. 고소하고 바삭한 서민 음식.",
+    "taste_profile": {
+      "spicy": 2,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 1,
+      "umami": 4,
+      "fullness": 3
+    },
+    "main_ingredients": [
+      "녹두",
+      "돼지고기",
+      "숙주",
+      "김치",
+      "참기름"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "40분",
+    "servings": "4인분",
+    "difficulty": "중",
+    "region": "전국 (광장시장 유명)",
+    "classification": [
+      "한식",
+      "전",
+      "간식",
+      "술안주",
+      "전통"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "조선시대 빈민이 녹두로 만든 구황 음식에서 유래. '빈자(貧者)의 떡'이 변형됐다는 설.",
+      "feature": "서울 광장시장 명물. 막걸리와 세계 최고 조합. 비 오는 날 먹고 싶은 음식 1위.",
+      "international_names": [
+        "Mung Bean Pancake",
+        "Bindaetteok",
+        "绿豆煎饼"
+      ]
+    },
+    "pairs_with": [
+      "막걸리",
+      "배추김치"
+    ],
+    "drink_pairings": [
+      "막걸리",
+      "동동주"
+    ],
+    "popular_combos": [
+      "빈대떡 + 막걸리",
+      "빈대떡 + 김치"
+    ],
+    "recommended_for": [
+      "막걸리 안주",
+      "비 오는 날 간식",
+      "전통 음식 체험",
+      "광장시장 먹거리"
+    ],
+    "explore_tags": [
+      "녹두",
+      "전",
+      "막걸리",
+      "광장시장",
+      "바삭"
+    ],
+    "recipe": [
+      "녹두를 물에 불려 껍질을 제거한다.",
+      "믹서로 곱게 간다.",
+      "돼지고기·숙주·잘게 썬 김치·대파를 넣어 반죽한다.",
+      "기름을 두른 팬에 노릇하게 지진다.",
+      "앞뒤로 바삭하게 구워낸다."
+    ],
+    "regional_variations": {
+      "서울 광장시장": "두꺼운 스타일",
+      "전라도": "얇고 바삭",
+      "경상도": "고춧가루 추가"
+    },
+    "nutrition": {
+      "calories": 280,
+      "protein": 14,
+      "carbs": 22,
+      "fat": 14
+    },
+    "allergy_info": [
+      "돼지고기",
+      "대두(숙주)",
+      "참깨"
+    ],
+    "world_similar": [
+      {
+        "name": "도사",
+        "country": "인도",
+        "flag": "🇮🇳",
+        "pct": 62,
+        "desc": "렌틸콩 전"
+      },
+      {
+        "name": "팔라펠",
+        "country": "이스라엘",
+        "flag": "🇮🇱",
+        "pct": 48,
+        "desc": "병아리콩 반죽 튀김"
+      }
+    ]
+  },
+  {
+    "name": "김치전",
+    "name_en": "Kimchi Jeon",
+    "category": "간식",
+    "description": "묵은 김치와 밀가루를 섞어 기름에 지진 전. 새콤하고 바삭한 맛이 막걸리와 찰떡궁합.",
+    "taste_profile": {
+      "spicy": 3,
+      "salty": 2,
+      "sweet": 0,
+      "sour": 3,
+      "umami": 3,
+      "fullness": 2
+    },
+    "main_ingredients": [
+      "묵은김치",
+      "밀가루",
+      "계란",
+      "파",
+      "참기름"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "20분",
+    "servings": "2인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "전",
+      "간식",
+      "술안주"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "냉장고에 오래 묵은 김치를 처리하는 방법에서 탄생한 서민 음식.",
+      "feature": "비 오는 날 대표 음식. 묵은지일수록 신맛이 강해 더 맛있다.",
+      "international_names": [
+        "Kimchi Pancake",
+        "Kimchi Jeon",
+        "泡菜煎饼"
+      ]
+    },
+    "pairs_with": [
+      "막걸리",
+      "배추김치"
+    ],
+    "drink_pairings": [
+      "막걸리",
+      "소주"
+    ],
+    "popular_combos": [
+      "김치전 + 막걸리",
+      "김치전 + 계란"
+    ],
+    "recommended_for": [
+      "묵은김치 활용",
+      "막걸리 안주",
+      "비 오는 날",
+      "빠른 간식"
+    ],
+    "explore_tags": [
+      "김치",
+      "전",
+      "막걸리",
+      "비오는날",
+      "바삭"
+    ],
+    "recipe": [
+      "묵은김치를 잘게 썰어 국물을 짠다.",
+      "밀가루·물·계란으로 반죽을 만든다.",
+      "김치와 파를 반죽에 섞는다.",
+      "기름을 넉넉히 두르고 노릇하게 지진다.",
+      "간장 양념장을 곁들여 낸다."
+    ],
+    "regional_variations": {
+      "전국": "거의 동일",
+      "전라도": "반죽에 참기름 추가",
+      "일부": "돼지고기 추가"
+    },
+    "nutrition": {
+      "calories": 240,
+      "protein": 7,
+      "carbs": 32,
+      "fat": 10
+    },
+    "allergy_info": [
+      "달걀",
+      "글루텐(밀)"
+    ],
+    "world_similar": [
+      {
+        "name": "오코노미야키",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 72,
+        "desc": "야채 밀가루 전"
+      },
+      {
+        "name": "크레이프",
+        "country": "프랑스",
+        "flag": "🇫🇷",
+        "pct": 50,
+        "desc": "밀가루 전"
+      }
+    ]
+  },
+  {
+    "name": "고등어구이",
+    "name_en": "Godeungeo-gui",
+    "category": "찬",
+    "description": "고등어를 소금 간해 직화로 구운 생선구이. 가성비 최고의 밥반찬이자 한식 정식의 단골 메뉴.",
+    "taste_profile": {
+      "spicy": 0,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 5,
+      "fullness": 3
+    },
+    "main_ingredients": [
+      "고등어",
+      "소금",
+      "참기름"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "20분",
+    "servings": "2인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "생선구이",
+      "밑반찬",
+      "정식"
+    ],
+    "season": "가을·겨울",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "고등어는 조선시대부터 서민 식재료. 저렴하고 영양 풍부해 '바다의 보리'라 불림.",
+      "feature": "EPA·DHA 오메가3 풍부. 가을 제철 고등어가 가장 맛있다.",
+      "international_names": [
+        "Grilled Mackerel",
+        "Godeungeo-gui",
+        "烤鲭鱼"
+      ]
+    },
+    "pairs_with": [
+      "흰쌀밥",
+      "시금치나물",
+      "된장찌개"
+    ],
+    "drink_pairings": [
+      "보리차",
+      "소주"
+    ],
+    "popular_combos": [
+      "고등어구이 + 밥 + 된장찌개",
+      "고등어구이 정식"
+    ],
+    "recommended_for": [
+      "생선 좋아함",
+      "가성비 밥반찬",
+      "오메가3 보충",
+      "가을 제철 음식"
+    ],
+    "explore_tags": [
+      "고등어",
+      "생선구이",
+      "가을",
+      "오메가3",
+      "정식"
+    ],
+    "recipe": [
+      "고등어를 반으로 갈라 칼집을 낸다.",
+      "굵은소금을 뿌려 10분 재운다.",
+      "달군 팬(또는 그릴)에 기름 없이 굽는다.",
+      "껍질부터 노릇하게 구운다.",
+      "양면을 각 5분씩 굽는다."
+    ],
+    "regional_variations": {
+      "전국": "소금 기본",
+      "부산 자갈치": "신선 고등어",
+      "제주": "옥돔 대신 대중적"
+    },
+    "nutrition": {
+      "calories": 200,
+      "protein": 22,
+      "carbs": 0,
+      "fat": 12
+    },
+    "allergy_info": [
+      "생선(고등어)"
+    ],
+    "world_similar": [
+      {
+        "name": "사바 야키",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 92,
+        "desc": "고등어 간장 구이"
+      },
+      {
+        "name": "그릴드 마케렐",
+        "country": "유럽",
+        "flag": "🌍",
+        "pct": 80,
+        "desc": "고등어 구이"
+      }
+    ]
+  },
+  {
+    "name": "고사리나물",
+    "name_en": "Gosari Namul",
+    "category": "찬",
+    "description": "삶은 고사리를 간장·참기름·마늘로 볶은 나물 반찬. 비빔밥의 필수 재료이자 제사상의 단골.",
+    "taste_profile": {
+      "spicy": 0,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 3,
+      "fullness": 2
+    },
+    "main_ingredients": [
+      "고사리",
+      "간장",
+      "마늘",
+      "참기름",
+      "참깨"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "40분(불리기 포함)",
+    "servings": "4인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "나물",
+      "밑반찬",
+      "제사음식"
+    ],
+    "season": "봄",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "봄 제철 고사리를 삶아 말려 보관하는 전통. 불교 사찰 음식으로도 유명.",
+      "feature": "비빔밥에 들어가는 5가지 나물 중 하나. 쫄깃한 식감이 독특.",
+      "international_names": [
+        "Bracken Fern Namul",
+        "Gosari Namul",
+        "蕨菜"
+      ]
+    },
+    "pairs_with": [
+      "비빔밥",
+      "흰쌀밥",
+      "된장찌개"
+    ],
+    "drink_pairings": [
+      "보리차"
+    ],
+    "popular_combos": [
+      "고사리나물 + 비빔밥",
+      "고사리나물 + 밥"
+    ],
+    "recommended_for": [
+      "비빔밥 만들기",
+      "나물 반찬",
+      "사찰 음식 체험",
+      "채식"
+    ],
+    "explore_tags": [
+      "고사리",
+      "나물",
+      "비빔밥",
+      "봄",
+      "사찰음식"
+    ],
+    "recipe": [
+      "말린 고사리를 물에 4시간 이상 불린다.",
+      "끓는 물에 20분 삶는다.",
+      "물기를 꼭 짜고 5cm 길이로 자른다.",
+      "간장·다진 마늘·참기름을 넣고 볶는다.",
+      "참깨를 뿌려 마무리한다."
+    ],
+    "regional_variations": {
+      "전국": "간장+참기름 기본",
+      "전라도": "고추기름 추가",
+      "경상도": "들깨 추가"
+    },
+    "nutrition": {
+      "calories": 40,
+      "protein": 3,
+      "carbs": 6,
+      "fat": 2
+    },
+    "allergy_info": [
+      "참깨",
+      "대두(간장)"
+    ],
+    "world_similar": [
+      {
+        "name": "와라비 쓰케모노",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 80,
+        "desc": "고사리 절임"
+      },
+      {
+        "name": "펀 샐러드",
+        "country": "미국",
+        "flag": "🇺🇸",
+        "pct": 40,
+        "desc": "양치식물 나물"
+      }
+    ]
+  },
+  {
+    "name": "돼지국밥",
+    "name_en": "Dwaeji Gukbap",
+    "category": "국",
+    "description": "돼지 뼈와 머릿고기를 우린 진한 국물에 밥을 넣은 부산 대표 국밥. 진하고 구수한 서민 한 끼.",
+    "taste_profile": {
+      "spicy": 2,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 5,
+      "fullness": 5
+    },
+    "main_ingredients": [
+      "돼지 뼈",
+      "돼지 머릿고기",
+      "밥",
+      "파",
+      "새우젓"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "4시간",
+    "servings": "2인분",
+    "difficulty": "상",
+    "region": "부산·경남",
+    "classification": [
+      "한식",
+      "국밥",
+      "부산음식",
+      "서민음식"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "6·25 전쟁 후 부산 피난민이 돼지 부속 고기로 끓여 먹기 시작한 음식.",
+      "feature": "밥을 말아 먹는 것이 정통. 새우젓·양파를 곁들이고 깍두기 국물을 섞는 것이 부산식.",
+      "international_names": [
+        "Pork Rice Soup",
+        "Dwaeji Gukbap",
+        "猪肉汤饭"
+      ]
+    },
+    "pairs_with": [
+      "깍두기",
+      "새우젓",
+      "부추김치"
+    ],
+    "drink_pairings": [
+      "소주",
+      "막걸리"
+    ],
+    "popular_combos": [
+      "돼지국밥 + 깍두기",
+      "돼지국밥 + 새우젓",
+      "돼지국밥 + 부추김치"
+    ],
+    "recommended_for": [
+      "진한 국물 원함",
+      "부산 음식 체험",
+      "든든한 한 끼",
+      "해장 필요"
+    ],
+    "explore_tags": [
+      "돼지",
+      "국밥",
+      "부산",
+      "서민음식",
+      "진한국물"
+    ],
+    "recipe": [
+      "돼지 뼈를 찬물에 핏물 제거 후 끓는 물에 데친다.",
+      "물 5L에 뼈를 넣고 3-4시간 끓인다.",
+      "머릿고기를 삶아 얇게 썬다.",
+      "그릇에 밥을 담고 국물을 붓는다.",
+      "고기를 올리고 파·깨를 뿌린다."
+    ],
+    "regional_variations": {
+      "부산": "맑은 국물+새우젓",
+      "경남": "뿌연 진한 국물",
+      "서울": "설렁탕 스타일"
+    },
+    "nutrition": {
+      "calories": 480,
+      "protein": 30,
+      "carbs": 55,
+      "fat": 16
+    },
+    "allergy_info": [
+      "돼지고기",
+      "갑각류(새우젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "바쿠테(肉骨茶)",
+        "country": "말레이시아",
+        "flag": "🇲🇾",
+        "pct": 70,
+        "desc": "돼지뼈 허브 탕"
+      },
+      {
+        "name": "포",
+        "country": "베트남",
+        "flag": "🇻🇳",
+        "pct": 60,
+        "desc": "뼈국물 탕면"
+      }
+    ]
+  },
+  {
+    "name": "순대국밥",
+    "name_en": "Sundae Gukbap",
+    "category": "국",
+    "description": "순대·돼지 내장을 넣은 진한 국물에 밥을 말아 먹는 서민 국밥. 새우젓으로 간을 맞추는 것이 정통.",
+    "taste_profile": {
+      "spicy": 2,
+      "salty": 3,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 4,
+      "fullness": 5
+    },
+    "main_ingredients": [
+      "순대",
+      "돼지 내장",
+      "밥",
+      "파",
+      "새우젓"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "3시간",
+    "servings": "2인분",
+    "difficulty": "중",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "국밥",
+      "서민음식",
+      "해장"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "순대(돼지 창자 소세지)와 내장을 활용한 전통 서민 국밥.",
+      "feature": "다양한 부위를 넣을수록 맛이 깊어진다. 새우젓+들깻가루가 맛을 완성.",
+      "international_names": [
+        "Sundae Soup with Rice",
+        "Sundae Gukbap",
+        "血肠汤饭"
+      ]
+    },
+    "pairs_with": [
+      "깍두기",
+      "새우젓",
+      "부추김치"
+    ],
+    "drink_pairings": [
+      "소주",
+      "막걸리"
+    ],
+    "popular_combos": [
+      "순대국밥 + 깍두기",
+      "순대국밥 + 들깻가루"
+    ],
+    "recommended_for": [
+      "진한 국밥 원함",
+      "순대 좋아함",
+      "해장",
+      "든든한 서민 밥"
+    ],
+    "explore_tags": [
+      "순대",
+      "국밥",
+      "서민음식",
+      "해장",
+      "내장"
+    ],
+    "recipe": [
+      "돼지뼈·내장으로 국물을 3시간 끓인다.",
+      "순대를 넣어 따뜻하게 데운다.",
+      "그릇에 밥을 담고 국물을 붓는다.",
+      "순대·내장·피·머릿고기를 올린다.",
+      "파·새우젓·들깻가루를 곁들인다."
+    ],
+    "regional_variations": {
+      "경기 수원": "백순대국밥",
+      "부산": "내장 많은 진한 국물",
+      "서울": "깔끔한 스타일"
+    },
+    "nutrition": {
+      "calories": 510,
+      "protein": 28,
+      "carbs": 58,
+      "fat": 18
+    },
+    "allergy_info": [
+      "돼지고기",
+      "갑각류(새우젓)"
+    ],
+    "world_similar": [
+      {
+        "name": "돼지 내장탕",
+        "country": "중국",
+        "flag": "🇨🇳",
+        "pct": 68,
+        "desc": "돼지 내장 국물"
+      },
+      {
+        "name": "트리파 알라 로마나",
+        "country": "이탈리아",
+        "flag": "🇮🇹",
+        "pct": 45,
+        "desc": "내장 요리"
+      }
+    ]
+  },
+  {
+    "name": "인절미",
+    "name_en": "Injeolmi",
+    "category": "간식",
+    "description": "찹쌀을 쪄서 쳐낸 떡에 콩고물을 묻힌 전통 떡. 쫄깃하고 고소하며 한국 떡 중 가장 대중적.",
+    "taste_profile": {
+      "spicy": 0,
+      "salty": 1,
+      "sweet": 2,
+      "sour": 0,
+      "umami": 1,
+      "fullness": 3
+    },
+    "main_ingredients": [
+      "찹쌀",
+      "콩고물",
+      "소금"
+    ],
+    "serving_temp": "room",
+    "cook_time": "2시간",
+    "servings": "10개",
+    "difficulty": "중",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "떡",
+      "전통과자",
+      "명절음식"
+    ],
+    "season": "사계절",
+    "meal_time": [
+      "오후간식"
+    ],
+    "history": {
+      "origin": "인조 임금 때 만들어졌다는 설. '인절미(仁節米)'는 왕의 수라상에도 올랐다.",
+      "feature": "떡 중 가장 쫄깃한 식감. 콩고물의 고소함이 포인트. 커피와도 잘 어울린다.",
+      "international_names": [
+        "Glutinous Rice Cake with Bean Powder",
+        "Injeolmi",
+        "豆粉糯米糕"
+      ]
+    },
+    "pairs_with": [
+      "커피",
+      "식혜",
+      "수정과"
+    ],
+    "drink_pairings": [
+      "커피",
+      "식혜",
+      "전통차"
+    ],
+    "popular_combos": [
+      "인절미 + 커피",
+      "인절미 아이스크림"
+    ],
+    "recommended_for": [
+      "전통 떡 좋아함",
+      "쫄깃한 식감 원함",
+      "명절 선물",
+      "커피 곁들이기"
+    ],
+    "explore_tags": [
+      "떡",
+      "찹쌀",
+      "콩고물",
+      "전통",
+      "명절"
+    ],
+    "recipe": [
+      "찹쌀을 물에 4시간 불린다.",
+      "찜기에서 40분 찐다.",
+      "절구에 넣고 세게 친다(쫄깃함의 핵심).",
+      "먹기 좋은 크기로 잘라 콩고물에 굴린다."
+    ],
+    "regional_variations": {
+      "전국": "콩고물 기본",
+      "제주": "팥고물 사용",
+      "전라도": "깨고물 추가"
+    },
+    "nutrition": {
+      "calories": 160,
+      "protein": 4,
+      "carbs": 30,
+      "fat": 3
+    },
+    "allergy_info": [
+      "대두(콩고물)",
+      "글루텐(찹쌀)"
+    ],
+    "world_similar": [
+      {
+        "name": "모찌",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 88,
+        "desc": "찹쌀 떡"
+      },
+      {
+        "name": "탕위안",
+        "country": "중국",
+        "flag": "🇨🇳",
+        "pct": 70,
+        "desc": "찹쌀 경단"
+      }
+    ]
+  },
+  {
+    "name": "우동",
+    "name_en": "Udong",
+    "category": "면",
+    "description": "굵고 쫄깃한 우동 면을 멸치·다시마 육수에 넣은 한국식 우동. 일식이 한국화된 국민 면 요리.",
+    "taste_profile": {
+      "spicy": 1,
+      "salty": 2,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 4,
+      "fullness": 3
+    },
+    "main_ingredients": [
+      "우동면",
+      "멸치",
+      "다시마",
+      "대파",
+      "어묵"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "20분",
+    "servings": "1인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "일식계열",
+      "국수",
+      "분식"
+    ],
+    "season": "겨울",
+    "meal_time": [
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "일본 우동이 개항기에 도입돼 한국화. 멸치 육수와 어묵 고명이 한국 고유 스타일.",
+      "feature": "분식집 기본 메뉴. 어묵·파·계란을 올리는 것이 한국식. 빠르고 저렴.",
+      "international_names": [
+        "Korean Udon",
+        "Udong",
+        "乌冬面"
+      ]
+    },
+    "pairs_with": [
+      "김밥",
+      "튀김"
+    ],
+    "drink_pairings": [
+      "보리차"
+    ],
+    "popular_combos": [
+      "우동 + 김밥",
+      "우동 + 튀김"
+    ],
+    "recommended_for": [
+      "따뜻한 국수 원함",
+      "분식 메뉴",
+      "빠른 식사",
+      "어묵 좋아함"
+    ],
+    "explore_tags": [
+      "우동",
+      "분식",
+      "어묵",
+      "멸치육수",
+      "겨울"
+    ],
+    "recipe": [
+      "멸치·다시마로 육수를 15분 낸다.",
+      "우동 면을 삶는다.",
+      "육수에 국간장·소금으로 간한다.",
+      "그릇에 면을 담고 육수를 붓는다.",
+      "어묵·파·나루토(선택)를 올린다."
+    ],
+    "regional_variations": {
+      "전국": "멸치육수 기본",
+      "부산": "가쓰오 육수 더 진하게",
+      "서울": "담백하게"
+    },
+    "nutrition": {
+      "calories": 380,
+      "protein": 12,
+      "carbs": 65,
+      "fat": 6
+    },
+    "allergy_info": [
+      "생선(멸치)",
+      "글루텐(밀)",
+      "대두(어묵)"
+    ],
+    "world_similar": [
+      {
+        "name": "산우키 우동",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 90,
+        "desc": "원조 우동"
+      },
+      {
+        "name": "라 미엔",
+        "country": "중국",
+        "flag": "🇨🇳",
+        "pct": 60,
+        "desc": "굵은 국수"
+      }
+    ]
+  },
+  {
+    "name": "도라지나물",
+    "name_en": "Doraji Namul",
+    "category": "찬",
+    "description": "도라지를 소금에 주물러 쓴맛을 빼고 볶은 나물. 아삭하고 쌉쌀한 맛이 독특한 비빔밥 재료.",
+    "taste_profile": {
+      "spicy": 0,
+      "salty": 2,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 2,
+      "fullness": 1
+    },
+    "main_ingredients": [
+      "도라지",
+      "소금",
+      "참기름",
+      "마늘",
+      "참깨"
+    ],
+    "serving_temp": "cold",
+    "cook_time": "30분",
+    "servings": "4인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "나물",
+      "밑반찬",
+      "비빔밥재료"
+    ],
+    "season": "봄",
+    "meal_time": [
+      "아침",
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "도라지(桔梗)는 한약재이기도 한 전통 식재료. 기침·가래에 효능이 있다.",
+      "feature": "비빔밥 5가지 나물 중 하나. 쓴맛이 있어 소금으로 주물러 빼는 것이 핵심.",
+      "international_names": [
+        "Bellflower Root Namul",
+        "Doraji Namul",
+        "桔梗泡菜"
+      ]
+    },
+    "pairs_with": [
+      "비빔밥",
+      "흰쌀밥"
+    ],
+    "drink_pairings": [
+      "보리차"
+    ],
+    "popular_combos": [
+      "도라지나물 + 비빔밥",
+      "도라지나물 + 고사리나물"
+    ],
+    "recommended_for": [
+      "비빔밥 만들기",
+      "나물 반찬",
+      "봄 제철",
+      "건강 식재료"
+    ],
+    "explore_tags": [
+      "도라지",
+      "나물",
+      "비빔밥",
+      "봄",
+      "쌉쌀"
+    ],
+    "recipe": [
+      "도라지를 세로로 가늘게 찢는다.",
+      "소금을 뿌려 손으로 주물러 쓴맛을 뺀다.",
+      "물에 씻어 물기를 뺀다.",
+      "참기름·마늘을 넣어 볶는다.",
+      "참깨를 뿌려 마무리한다."
+    ],
+    "regional_variations": {
+      "전국": "거의 동일",
+      "경상도": "고추기름 추가",
+      "전라도": "들깨 추가"
+    },
+    "nutrition": {
+      "calories": 35,
+      "protein": 2,
+      "carbs": 5,
+      "fat": 1
+    },
+    "allergy_info": [
+      "참깨"
+    ],
+    "world_similar": [
+      {
+        "name": "고보우 킨피라",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 68,
+        "desc": "우엉 볶음 나물"
+      },
+      {
+        "name": "루트 베지터블 사이드",
+        "country": "유럽",
+        "flag": "🌍",
+        "pct": 40,
+        "desc": "뿌리채소 조리"
+      }
+    ]
+  },
+  {
+    "name": "두부전골",
+    "name_en": "Dubu Jeongol",
+    "category": "국",
+    "description": "두부·버섯·채소를 장국에 넣고 전골 냄비에 끓여 먹는 담백하고 건강한 전골 요리.",
+    "taste_profile": {
+      "spicy": 1,
+      "salty": 2,
+      "sweet": 0,
+      "sour": 0,
+      "umami": 4,
+      "fullness": 4
+    },
+    "main_ingredients": [
+      "두부",
+      "표고버섯",
+      "느타리버섯",
+      "호박",
+      "당근"
+    ],
+    "serving_temp": "hot",
+    "cook_time": "30분",
+    "servings": "2인분",
+    "difficulty": "하",
+    "region": "전국",
+    "classification": [
+      "한식",
+      "전골",
+      "건강식",
+      "채식"
+    ],
+    "season": "겨울",
+    "meal_time": [
+      "점심",
+      "저녁"
+    ],
+    "history": {
+      "origin": "조선시대 궁중 음식에서 이어진 전골 문화. 두부가 대중화된 것은 조선 중기.",
+      "feature": "채식 가능. 두부의 담백함과 버섯의 감칠맛이 조화. 다이어트 식단에 적합.",
+      "international_names": [
+        "Tofu Hot Pot",
+        "Dubu Jeongol",
+        "豆腐火锅"
+      ]
+    },
+    "pairs_with": [
+      "흰쌀밥",
+      "배추김치"
+    ],
+    "drink_pairings": [
+      "보리차"
+    ],
+    "popular_combos": [
+      "두부전골 + 밥",
+      "두부전골 + 라면 사리"
+    ],
+    "recommended_for": [
+      "채식주의자",
+      "다이어트 중",
+      "건강식 원함",
+      "두부 좋아함"
+    ],
+    "explore_tags": [
+      "두부",
+      "전골",
+      "채식",
+      "건강",
+      "버섯"
+    ],
+    "recipe": [
+      "두부를 도톰하게 썰어 팬에 노릇하게 지진다.",
+      "버섯·채소를 적당한 크기로 썬다.",
+      "다시마·멸치 육수를 끓인다.",
+      "전골 냄비에 재료를 가지런히 담는다.",
+      "육수를 붓고 국간장으로 간해 끓인다."
+    ],
+    "regional_variations": {
+      "전국": "기본 장국",
+      "전라도": "된장 추가",
+      "경상도": "고추 듬뿍"
+    },
+    "nutrition": {
+      "calories": 160,
+      "protein": 14,
+      "carbs": 10,
+      "fat": 7
+    },
+    "allergy_info": [
+      "대두(두부)",
+      "생선(멸치)"
+    ],
+    "world_similar": [
+      {
+        "name": "유도후",
+        "country": "일본",
+        "flag": "🇯🇵",
+        "pct": 80,
+        "desc": "두부 탕"
+      },
+      {
+        "name": "마포두부",
+        "country": "중국",
+        "flag": "🇨🇳",
+        "pct": 60,
+        "desc": "두부 요리"
+      }
+    ]
   }
 ]
