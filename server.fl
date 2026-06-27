@@ -1,0 +1,114 @@
+;; food-wiki-fx — Phase 1 MVP (interpreter mode)
+;; 한국 음식 20개 · 검색/상세/카테고리 API
+;; 실행: node /root/kim/freelang-v11-fx/bootstrap.js run server.fl
+
+(define PORT 40410)
+(define DB "data/food-wiki.db")
+
+;; ── DB 초기화 ─────────────────────────────────────────────────
+(db_exec DB "CREATE TABLE IF NOT EXISTS foods (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, name_en TEXT, category TEXT NOT NULL, description TEXT, taste_profile TEXT, main_ingredients TEXT, serving_temp TEXT, created_at TEXT DEFAULT (datetime('now')))" [])
+
+(if (= 0 (get (first (db_query DB "SELECT COUNT(*) AS c FROM foods" [])) "c"))
+  (do
+    ;; 국 (5)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김치찌개" "Kimchi Jjigae" "국" "발효 김치와 돼지고기, 두부를 넣은 매콤한 찌개" "{\"spicy\":4,\"salty\":3,\"umami\":5}" "[\"김치\",\"돼지고기\",\"두부\",\"대파\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["된장찌개" "Doenjang Jjigae" "국" "발효된장으로 끓인 구수한 찌개" "{\"spicy\":2,\"salty\":3,\"umami\":5}" "[\"된장\",\"두부\",\"감자\",\"호박\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["미역국" "Miyeok-guk" "국" "미역과 소고기로 끓인 담백한 국. 생일에 먹는 전통 음식" "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"미역\",\"소고기\",\"참기름\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["부대찌개" "Budae Jjigae" "국" "햄, 소시지, 라면을 넣은 얼큰한 퓨전 찌개" "{\"spicy\":4,\"salty\":4,\"umami\":5}" "[\"햄\",\"소시지\",\"라면\",\"김치\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["순두부찌개" "Sundubu Jjigae" "국" "부드러운 순두부와 해산물을 넣은 매콤한 찌개" "{\"spicy\":4,\"salty\":2,\"umami\":4}" "[\"순두부\",\"바지락\",\"달걀\",\"고추가루\"]" "hot"])
+    ;; 밥 (4)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["비빔밥" "Bibimbap" "밥" "밥 위에 나물과 달걀, 고추장을 올려 비벼 먹는 음식" "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\"]" "room"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김밥" "Gimbap" "밥" "밥과 재료를 김으로 말아 만든 음식. 소풍의 상징" "{\"spicy\":0,\"salty\":2,\"umami\":2}" "[\"쌀밥\",\"김\",\"당근\",\"달걀\",\"시금치\"]" "room"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["볶음밥" "Bokkeum-bap" "밥" "밥을 채소, 달걀과 함께 볶은 간단한 한 끼" "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"쌀밥\",\"달걀\",\"당근\",\"파\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["돌솥비빔밥" "Dolsot Bibimbap" "밥" "뜨거운 돌솥에 담아 누룽지가 생기는 비빔밥" "{\"spicy\":2,\"salty\":2,\"umami\":4}" "[\"쌀밥\",\"나물\",\"달걀\",\"고추장\",\"돌솥\"]" "hot"])
+    ;; 찬 (5)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["김치" "Kimchi" "찬" "배추를 고추가루와 마늘로 발효시킨 한국 대표 발효식품" "{\"spicy\":4,\"salty\":3,\"sour\":3,\"umami\":3}" "[\"배추\",\"고추가루\",\"마늘\",\"생강\"]" "cold"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["잡채" "Japchae" "찬" "당면과 채소, 소고기를 볶아 간장 양념한 명절 음식" "{\"spicy\":0,\"sweet\":2,\"salty\":2,\"umami\":3}" "[\"당면\",\"시금치\",\"당근\",\"소고기\"]" "room"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["불고기" "Bulgogi" "찬" "얇게 썬 소고기를 간장과 배로 재워 구운 음식" "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":4}" "[\"소고기\",\"간장\",\"배\",\"마늘\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["삼겹살" "Samgyeopsal" "찬" "돼지 삼겹살을 불판에 구워 쌈채소에 싸 먹는 음식" "{\"spicy\":0,\"salty\":2,\"umami\":4}" "[\"돼지삼겹살\",\"쌈채소\",\"마늘\",\"쌈장\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["갈비찜" "Galbijjim" "찬" "소갈비를 간장과 배, 당근과 함께 오래 조린 명절 음식" "{\"spicy\":1,\"sweet\":3,\"salty\":2,\"umami\":5}" "[\"소갈비\",\"간장\",\"배\",\"당근\",\"밤\"]" "hot"])
+    ;; 면 (3)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["냉면" "Naengmyeon" "면" "메밀면을 차가운 육수나 양념에 말아 먹는 여름 음식" "{\"spicy\":2,\"sweet\":1,\"salty\":2,\"sour\":2}" "[\"메밀면\",\"육수\",\"오이\",\"달걀\"]" "cold"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["라면" "Ramyeon" "면" "인스턴트 면을 끓여 먹는 대중 음식" "{\"spicy\":3,\"salty\":4,\"umami\":4}" "[\"라면\",\"달걀\",\"대파\",\"김치\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["칼국수" "Kalguksu" "면" "칼로 썬 밀가루면을 바지락, 호박과 함께 끓인 국물 음식" "{\"spicy\":0,\"salty\":2,\"umami\":3}" "[\"밀가루면\",\"바지락\",\"호박\",\"감자\"]" "hot"])
+    ;; 간식 (2)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["떡볶이" "Tteokbokki" "간식" "쌀떡을 고추장 양념에 볶은 매콤달콤한 길거리 음식" "{\"spicy\":4,\"sweet\":2,\"salty\":2}" "[\"쌀떡\",\"어묵\",\"고추장\",\"대파\"]" "hot"])
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["순대" "Sundae" "간식" "돼지창자에 당면, 선지를 채워 쪄낸 전통 음식" "{\"spicy\":1,\"salty\":2,\"umami\":3}" "[\"돼지창자\",\"당면\",\"선지\",\"부추\"]" "hot"])
+    ;; 음료 (1)
+    (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)" ["식혜" "Sikhye" "음료" "엿기름으로 삭힌 달콤한 쌀 음료. 명절 전통 음료" "{\"spicy\":0,\"sweet\":4,\"salty\":0}" "[\"쌀\",\"엿기름\",\"설탕\",\"생강\"]" "cold"])
+    (println "✅ 시드 데이터 20개 입력 완료"))
+  (println "✅ DB 기존 데이터 사용"))
+
+;; ── 핸들러 ────────────────────────────────────────────────────
+
+(defn handle-health [$req]
+  (server-json (json-stringify {"ok" true "status" "ok" "version" "0.1.0"})))
+
+;; GET /api/foods  ?q=  &category=  &page=  &size=
+(defn handle-foods-list [$req]
+  (do
+    (let [$q    (server-req-query $req "q")
+          $cat  (server-req-query $req "category")
+          $page (if (nil? (server-req-query $req "page")) 1 (str-to-num (server-req-query $req "page")))
+          $size (if (nil? (server-req-query $req "size")) 20 (str-to-num (server-req-query $req "size")))
+          $off  (* (- $page 1) $size)]
+      (let [$rows
+        (if (nil? $q)
+          (if (nil? $cat)
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods ORDER BY id LIMIT ? OFFSET ?" [$size $off])
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE category=? ORDER BY id LIMIT ? OFFSET ?" [$cat $size $off]))
+          (if (nil? $cat)
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE name LIKE ? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $size $off])
+            (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE name LIKE ? AND category=? ORDER BY id LIMIT ? OFFSET ?" [(str "%" $q "%") $cat $size $off])))]
+        (server-json (json-stringify {"ok" true "data" $rows "page" $page "size" $size}))))))
+
+;; GET /api/foods/:id
+(defn handle-food-detail [$req]
+  (do
+    (let [$id   (server-req-param $req "id")
+          $rows (db_query DB "SELECT * FROM foods WHERE id=?" [$id])
+          $food (first $rows)]
+      (if (nil? $food)
+        (server-status 404 (json-stringify {"ok" false "error" "음식을 찾을 수 없습니다"}))
+        (server-json (json-stringify {"ok" true "data" $food}))))))
+
+;; GET /api/categories
+(defn handle-categories [$req]
+  (server-json (json-stringify {"ok" true "data" (db_query DB "SELECT category, COUNT(*) as count FROM foods GROUP BY category ORDER BY count DESC" [])})))
+
+;; GET /api/foods/:id/related
+(defn handle-food-related [$req]
+  (do
+    (let [$id   (server-req-param $req "id")
+          $rows (db_query DB "SELECT category FROM foods WHERE id=?" [$id])
+          $food (first $rows)]
+      (if (nil? $food)
+        (server-status 404 (json-stringify {"ok" false "error" "음식을 찾을 수 없습니다"}))
+        (let [$cat  (get $food "category")
+              $related (db_query DB "SELECT id,name,name_en,category,description,serving_temp FROM foods WHERE category=? AND id!=? ORDER BY id LIMIT 5" [$cat $id])]
+          (server-json (json-stringify {"ok" true "data" $related "category" $cat})))))))
+
+;; POST /api/foods
+(defn handle-food-create [$req]
+  (do
+    (let [$body (json-parse (server-req-body $req))]
+      (if (or (nil? (get $body "name")) (nil? (get $body "category")))
+        (server-status 400 (json-stringify {"ok" false "error" "name과 category는 필수입니다"}))
+        (do
+          (db_exec DB "INSERT OR IGNORE INTO foods (name,name_en,category,description,taste_profile,main_ingredients,serving_temp) VALUES (?,?,?,?,?,?,?)"
+            [(get $body "name") (get $body "name_en") (get $body "category")
+             (get $body "description") (get $body "taste_profile")
+             (get $body "main_ingredients") (get $body "serving_temp")])
+          (let [$new (first (db_query DB "SELECT id FROM foods WHERE name=?" [(get $body "name")]))]
+            (server-status 201 (json-stringify {"ok" true "id" (get $new "id")}))))))))
+
+;; ── 라우트 ────────────────────────────────────────────────────
+(server-get  "/health"                  "handle-health")
+(server-get  "/api/foods"               "handle-foods-list")
+(server-get  "/api/foods/:id"           "handle-food-detail")
+(server-get  "/api/categories"          "handle-categories")
+(server-get  "/api/foods/:id/related"   "handle-food-related")
+(server-post "/api/foods"               "handle-food-create")
+
+(println (str "Food Wiki v0.1 :40410"))
+(server-start PORT)
