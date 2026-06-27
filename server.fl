@@ -41,8 +41,10 @@
 
 ;; ── 핸들러 ────────────────────────────────────────────────────
 
+(define HTML_PATH "public/index.html")
+
 (defn handle-root [$req]
-  (server-json (json-stringify {"ok" true "name" "Food Wiki API" "version" "0.1.0" "endpoints" ["/health" "/api/foods" "/api/foods/:id" "/api/categories" "/api/foods/:id/related"]})))
+  (server-html (file-read HTML_PATH)))
 
 (defn handle-health [$req]
   (server-json (json-stringify {"ok" true "status" "ok" "version" "0.1.0"})))
